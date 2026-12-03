@@ -21,9 +21,9 @@ F2={
  4:(['418 R1','417 R1','416 R1','415 R1','414 R1','WC0.8','ST1','413 A2','412 L2.5','411 L2.5','WC0.8','EV1.2'],['419 R1','420 R1','401 R1','402 R1','403 R1','404 R1','405 R1','406 R1','407 R1','408 L2','409 L2.5','ST1','410 L2']),
  3:(['323 R1','322 R1','321 R1','320 R1','319 R1','WC0.8','ST1','318 R1','317 R1','316 R1','315 R1','314 R1','313 R1','312 A2.5','WC0.8','EV1.2'],['324 L1','325 R1','301 R1','302 R1','303 R1','304 R1','305 A2','306 R1','307 R1','308-1 R1','308 R1','309 R1','310 A2','ST1','311 L2']),
  2:(['218 R1','217 R1','216 R1','215 R1','214 R1','WC0.8','ST1','213 L1.5','210 L4','WC0.8','EV1.2'],['219 G1','220 R1','201 R1','202 R1','203 P1','OPEN O2','204 G1','205 G1','206 L1.5','207 L1.5','208 L1.5','ST1','209 L1.5']),
- 1:(['120 G1','119 G1','118 G1','117 G1','116 G1','WC0.8','115 G1','114 G1','113 G1','112 G1','111 G1','110 G2','WC0.8','EV1.2'],['121 G1','122 G1','101 G1','102 G2','ST1','103-109 G5','- O2']),
+ 1:(['120 G1','119 G1','118 G1','117 G1','116 G1','WC0.8','ST0.8','115 G1','114 G1','113 G1','112 G1','111 G0.6','110 G2.4','WC0.8','EV1.2'],['121 G1','122 G1','101 G1','102 G2','출입구 O1','103-109 G5','ST0.8','창고 O0.6','출입구 O1.2']),
 }
-A0,A1=10,780      # 제2인문관
+A0,A1=10,760      # 제2인문관
 LINK=(A1,X0)      # 연결 통로
 W=X1+10
 def row(items,y0,y1,dest,x0=None,x1=None,bid='1'):
@@ -37,12 +37,12 @@ def row(items,y0,y1,dest,x0=None,x1=None,bid='1'):
         elif typ=='WC':
             out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="#fff" stroke="#9fb3ad" stroke-width="2"/><text x="{x+ww/2:.0f}" y="{(y0+y1)/2+6:.0f}" text-anchor="middle" font-size="16">🚻</text>')
         elif typ=='EV':
-            out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="#e6ecf7" stroke="#2f6fe4" stroke-width="3"/><text x="{x+ww/2:.0f}" y="{(y0+y1)/2+2:.0f}" text-anchor="middle" font-size="30">🛗</text><text x="{x+ww/2:.0f}" y="{(y0+y1)/2+30:.0f}" text-anchor="middle" font-size="15" font-weight="900" fill="#2f6fe4">엘리베이터</text>')
+            out.append(f'<rect data-ev="1" x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="#e6ecf7" stroke="#2f6fe4" stroke-width="3"/><text x="{x+ww/2:.0f}" y="{(y0+y1)/2+2:.0f}" text-anchor="middle" font-size="30">🛗</text><text x="{x+ww/2:.0f}" y="{(y0+y1)/2+30:.0f}" text-anchor="middle" font-size="15" font-weight="900" fill="#2f6fe4">엘리베이터</text>')
         elif name=='-':
             out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="{fill}" stroke="#9fb3ad" stroke-width="2"/>')
         else:
             sw=4 if name==dest else 2
-            rid=f' data-room="{bid}-{name}" data-fill="{C.get(typ,"#fff")}"' if typ not in ('O',) else ''
+            rid=f' data-room="{bid}-{name}" data-fill="{C.get(typ,"#fff")}"' if typ not in ('O',) else (f' data-door="{bid}"' if name in ('입구','출입구') else '')
             out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="{fill}" stroke="{"#fff" if name==dest else "#9fb3ad"}" stroke-width="{sw}"{rid}/>')
             if typ=='O' and name=='OPEN': out.append(f'<line x1="{x:.0f}" y1="{y0}" x2="{x+ww:.0f}" y2="{y1}" stroke="#9fb3ad" stroke-width="2"/><line x1="{x+ww:.0f}" y1="{y0}" x2="{x:.0f}" y2="{y1}" stroke="#9fb3ad" stroke-width="2"/>')
             elif ww>=len(name)*15+8: out.append(f'<text x="{x+ww/2:.0f}" y="{(y0+y1)/2+9:.0f}" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">{name}</text>')
@@ -53,6 +53,7 @@ def row(items,y0,y1,dest,x0=None,x1=None,bid='1'):
     return ''.join(out),pos
 def plan(n,dest=None,me=None,route=False):
     top,bot=F[n]; top2,bot2=F2[n]
+    if bot and bot[0].startswith('ST'): bot=bot[1:]
     t,tp=row(top,*TOP,dest); b,bp=row(bot,*BOT,dest)
     t2,tp2=row(top2,*TOP,None,A0,A1,'2'); b2,_=row(bot2,*BOT,None,A0,A1,'2')
     s=[f'<svg viewBox="0 0 {W} 380" role="img" aria-label="제2인문관과 제1인문관 {n}층 평면도 (연결 통로로 이어짐)">',
@@ -60,20 +61,12 @@ def plan(n,dest=None,me=None,route=False):
        f'<rect x="{A0}" y="{COR[0]}" width="{A1-A0}" height="{COR[1]-COR[0]}" fill="#fff"/><text x="{A0+10}" y="{COR[0]+29}" font-size="18" font-weight="900" fill="#5b6b67">제2인문관 복도</text>',
        f'<rect x="{X0}" y="{TOP[0]}" width="{X1-X0}" height="{BOT[1]-TOP[0]}" rx="10" fill="#F0FFF0" stroke="#5b6b67" stroke-width="3"/>',t,b,
        f'<rect x="{X0}" y="{COR[0]}" width="{X1-X0}" height="{COR[1]-COR[0]}" fill="#fff"/><text x="{X1-10}" y="{COR[0]+29}" text-anchor="end" font-size="18" font-weight="900" fill="#5b6b67">제1인문관 복도</text>',
-       # 연결 통로 (모든 층)
-       f'<rect x="{A1-2}" y="{COR[0]}" width="{X0-A1+4}" height="{COR[1]-COR[0]}" fill="#fff"/><line x1="{A1}" x2="{X0}" y1="{COR[0]}" y2="{COR[0]}" stroke="#5b6b67" stroke-width="3"/><line x1="{A1}" x2="{X0}" y1="{COR[1]}" y2="{COR[1]}" stroke="#5b6b67" stroke-width="3"/>',
-       f'<text x="{(A1+X0)/2:.0f}" y="{COR[0]-14}" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6fe4">연결</text><text x="{(A1+X0)/2:.0f}" y="{COR[1]+26}" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6fe4">통로</text>']
-    ex,ew=tp2['EV']; evx=ex+ew/2
-    if route and dest in bp:
-        s.append('<g class="rtg">')
-        dx,dw=bp[dest]; cy=COR[0]+23
-        s.append(f'<path d="M{evx:.0f} {TOP[1]} L{evx:.0f} {cy} L{dx+dw/2:.0f} {cy} L{dx+dw/2:.0f} {BOT[0]+6}" fill="none" stroke="#0e7f6c" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>')
-        ax=(A1+X0)/2
-        s.append(f'<path d="M{ax-12:.0f} {cy-12} L{ax+12:.0f} {cy} L{ax-12:.0f} {cy+12} Z" fill="#0e7f6c"/>')
-        s.append(f'<circle cx="{evx:.0f}" cy="{TOP[1]}" r="11" fill="#2f6fe4" stroke="#fff" stroke-width="4"/>')
-        s.append(f'<g transform="translate({evx-128:.0f} {cy})"><rect x="0" y="-16" width="112" height="32" rx="16" fill="#2f6fe4"/><text x="56" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">내린 곳 →</text></g></g>')
-    if dest in bp:
-        dx,dw=bp[dest]; s.append(f'<g class="dlab"><rect x="{dx+dw/2-46:.0f}" y="{BOT[0]+86}" width="92" height="32" rx="16" fill="#1d2b28"/><text x="{dx+dw/2:.0f}" y="{BOT[0]+108}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">목적지</text></g>')
+       # 연결: 제2인문관 오른쪽 끝 계단 = 제1인문관 왼쪽 끝 계단 (같은 공용 계단). 모든 층이 이 계단참으로 이어짐
+       f'<rect x="{A1}" y="{TOP[0]}" width="{X0-A1}" height="{BOT[1]-TOP[0]}" fill="#fff6c9" stroke="#e0b400" stroke-width="3"/>'
+       +''.join(f'<line x1="{A1+8}" x2="{X0-8}" y1="{y}" y2="{y}" stroke="#d9c26a" stroke-width="2"/>' for y in list(range(TOP[0]+14,COR[0]-6,11))+list(range(COR[1]+10,BOT[1]-6,11)))+
+       f'<rect x="{A1-3}" y="{COR[0]}" width="{X0-A1+6}" height="{COR[1]-COR[0]}" fill="#fff"/>'
+       f'<text x="{(A1+X0)/2:.0f}" y="{COR[0]-34}" text-anchor="middle" font-size="17" font-weight="900" fill="#8a6d00">공용</text><text x="{(A1+X0)/2:.0f}" y="{COR[0]-14}" text-anchor="middle" font-size="17" font-weight="900" fill="#8a6d00">계단</text>'
+       f'<text x="{(A1+X0)/2:.0f}" y="{COR[1]+28}" text-anchor="middle" font-size="15" font-weight="800" fill="#2f6fe4">연결</text>']
     s.append('</svg>')
     return ''.join(s)
 W4='<div class="warnc" data-v="w4">🛗 엘리베이터는 붙어 있는 <b>제2인문관</b>에만 있어요. 제2인문관 엘리베이터로 <b>4층</b>에 내려 <b>연결 통로</b>로 건너오면 바로 앞이 <b>계단 옆 401호</b>예요. 계단으로 가면 제1인문관 <b>통로 쪽 끝 계단</b>으로 4층까지 올라가세요.</div>'
@@ -91,7 +84,6 @@ if __name__=='__main__':
     sec=sec.replace('지금 있는 <b>제2인문관 3층 연결다리</b>로 건너가세요.','지금 있는 <b>제2인문관에서 이어진 통로</b>로 건너오세요.')
     sec=sec.replace('<b>401호 · 4층 · 오른쪽 동 끝</b><small>정보 확인일 2026. 11 · 운영진 검수</small>','<b>401호 · 4층 · 복도 끝 계단 옆</b><small>광고홍보학과 멀티미디어 BTL 광고실습실 · 층별 안내도 기준</small>')
     sec=sec.replace("floorPick(this.closest('.screen').querySelectorAll('.floors button')[3],'3','3F')","floorPick(this.closest('.screen').querySelectorAll('.floors button')[0],'1','1F')")
-    sec=re.sub(r'<div class="warnc" data-v="w4">.*?</div>',W4,sec,flags=re.S)
     h=h[:a]+sec+h[b:]
     rooms=[]
     for bid,FF in (('1',F),('2',F2)):

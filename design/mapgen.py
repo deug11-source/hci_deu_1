@@ -29,9 +29,13 @@ def campus(gid,rot=0):
         w=wd(n,nm); t=f' transform="rotate({rot} {x} {y})"' if rot else ''
         g.append(f'<g class="bld"{t}><rect x="{x-w/2:.0f}" y="{y-22}" width="{w:.0f}" height="44" rx="16" fill="#c9f0d4" stroke="#fff" stroke-width="3"/>'
                  f'<text x="{x}" y="{y+8}" text-anchor="middle" font-size="{FS}" font-weight="800" fill="#1d2b28">'+(f'<tspan font-weight="900" fill="#0e7f6c">{n}</tspan> ' if n else '')+f'{nm}</text></g>')
+    # 버스 정류장. 이름은 학교 셔틀버스 안내와 팀 확인으로 아는 곳만 붙임 (자연대 입구, 본관)
+    STOPN={(510,470):'자연대 입구',(417,1093):'본관'}
     for x,y in [(510,470),(453,858),(432,926),(417,1093)]:
         t=f' rotate({rot})' if rot else ''
-        g.append(f'<g transform="translate({x} {y}){t}"><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#fff" stroke="#4a90d9" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="12">🚌</text></g>')
+        nm=STOPN.get((x,y),'')
+        lab_=(f'<rect x="{-(len(nm)*14+14)/2}" y="-42" width="{len(nm)*14+14}" height="24" rx="12" fill="#2f6fe4"/><text y="-25" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">{nm}</text>' if nm else '')
+        g.append(f'<g class="stop" transform="translate({x} {y}){t}"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#fff" stroke="#2f6fe4" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15">🚌</text>{lab_}</g>')
     g.append(lab(430,34,'정문 방향 ↑' if not rot else '정문 방향',15,'#5b6b67'))
     g.append('</g>')
     return ''.join(g)
