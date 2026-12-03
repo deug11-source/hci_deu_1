@@ -82,6 +82,8 @@ svg20=(f'<svg viewBox="{mx-VW/2} {my-VH*0.70:.0f} {VW} {VH}" preserveAspectRatio
        '<g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>'
        '<g data-v-svg="m2">'+sc_paths(SC_LIB,11,True)+tag(660,700,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/>'+sc_paths(SC_SUD,11,True)+tag(610,830,'엘리베이터 5층',H)+'</g>'
+       '<g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+       '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(560,450,'🚌 자연대 입구에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
        +DEST(H)+'</g>'
        f'<g transform="translate({mx} {my})">{ME_UP}</g></svg>')
 def rep(s,mark,new):

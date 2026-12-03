@@ -49,7 +49,7 @@ a{color:inherit}
 .alt button,.alt a{font-size:12px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .alt .on{border-color:var(--main);color:var(--main-strong);font-weight:700}
 /* 2.1 내 위치 지도 */
-.screen:not(.typing) .recent{display:none}.screen:not(.amen) .amenl,.screen:not(.amen) .ampins{display:none}.screen:not(.bus) .busl{display:none}.screen.bus .recent,.screen.bus .recent-hint{display:none}.busl .row{flex-direction:column;align-items:flex-start;gap:2px}.busl .row .r{font-weight:600;line-height:1.45}.screen.amen .recent,.screen.amen .recent-hint{display:none}
+.screen:not(.typing) .recent{display:none}.screen:not(.amen) .amenl,.screen:not(.amen) .ampins{display:none}.screen:not(.bus) .busl{display:none}.screen.bus .recent,.screen.bus .recent-hint{display:none}details.bus{border-top:2px dashed #ffe9dc;background:#fff}details.bus:first-child{border-top:0}details.bus summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:8px 14px;cursor:pointer}details.bus summary::-webkit-details-marker{display:none}details.bus summary span{font-size:14px;font-weight:700;color:var(--sub);text-align:right}details.bus summary::after{content:"▾";color:var(--main-strong);font-weight:900}details.bus[open] summary::after{content:"▴"}details.bus p{margin:0;padding:0 14px 12px;font-size:14px;line-height:1.5;color:var(--text)}.busl .row{flex-direction:column;align-items:flex-start;gap:2px}.busl .row .r{font-weight:600;line-height:1.45}.screen.amen .recent,.screen.amen .recent-hint{display:none}
 .amenl .row{flex-direction:column;align-items:flex-start;gap:2px}.amenl .row .r{font-weight:600;line-height:1.45}.screen.typing .recent-hint{display:none}
 .pinmode{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .pinmode b{background:var(--accent);color:var(--text);font-size:14px;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -163,9 +163,9 @@ textarea.fld::placeholder{color:var(--sub)}
 .steps .h{font-size:12px;font-weight:800;color:var(--sub)}
 .steps li{display:flex;gap:8px;color:var(--sub)}
 .steps li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#eef3f1;color:var(--sub);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-[data-state="lib0"] .steps li:nth-of-type(1),[data-state="sud0"] .steps li:nth-of-type(1),[data-state="shortcut"] .steps li:nth-of-type(2),[data-state="shortcut2"] .steps li:nth-of-type(2){color:var(--text);font-weight:800}
-[data-state="lib0"] .steps li:nth-of-type(1) i,[data-state="sud0"] .steps li:nth-of-type(1) i,[data-state="shortcut"] .steps li:nth-of-type(2) i,[data-state="shortcut2"] .steps li:nth-of-type(2) i{background:var(--main-strong);color:#fff}
-[data-name="경로 안내"][data-state="normal"] .prog i,[data-name="경로 안내"][data-state="jump"] .prog i,[data-name="경로 안내"][data-state="lib0"] .prog i,[data-name="경로 안내"][data-state="sud0"] .prog i{width:4%}
+[data-state="bus"] .steps li:nth-of-type(1),[data-state="lib0"] .steps li:nth-of-type(1),[data-state="sud0"] .steps li:nth-of-type(1),[data-state="shortcut"] .steps li:nth-of-type(2),[data-state="shortcut2"] .steps li:nth-of-type(2){color:var(--text);font-weight:800}
+[data-state="bus"] .steps li:nth-of-type(1) i,[data-state="lib0"] .steps li:nth-of-type(1) i,[data-state="sud0"] .steps li:nth-of-type(1) i,[data-state="shortcut"] .steps li:nth-of-type(2) i,[data-state="shortcut2"] .steps li:nth-of-type(2) i{background:var(--main-strong);color:#fff}
+[data-name="경로 안내"][data-state="normal"] .prog i,[data-name="경로 안내"][data-state="jump"] .prog i,[data-name="경로 안내"][data-state="lib0"] .prog i,[data-name="경로 안내"][data-state="sud0"] .prog i,[data-name="경로 안내"][data-state="bus"] .prog i{width:4%}.navb.bs{background:#2f6fe4}
 [data-name="경로 안내"][data-state="shortcut"] .prog i{width:35%}
 [data-name="경로 안내"][data-state="shortcut2"] .prog i{width:60%}
 [data-name="경로 안내"][data-state="entrance"] .prog i,[data-name="경로 안내"][data-state="entauto"] .prog i{width:100%}
@@ -213,10 +213,15 @@ textarea.fld::placeholder{color:var(--sub)}
       </div>
       <div class="label busl">교내 버스 · 학교 홈페이지 셔틀버스 안내 기준 (2025.06.05 수정)</div>
       <div class="rows busl">
-        <div class="row"><b>🚌 6-1 순환</b><span class="r">본관 ↔ 동의대역 5번 출구 · 07:00~23:05 · 평일 10분, 주말·공휴일 15분 간격 · 방학에도 운행<br>동의대역 출발은 08:30~11:00에 도서관 정류장에 서지 않아요</span></div>
-        <div class="row"><b>🚌 6 순환</b><span class="r">본관 ↔ 가야1 치안센터 · 본관 앞 07:00~22:45 · 평일 10분, 주말·공휴일 15분 간격 · 방학에는 쉬어요</span></div>
-        <div class="row"><b>🚐 9 마을버스</b><span class="r">본관 ↔ 신주례LG아파트 · 첫차 05:50 자연대 로터리, 본관 막차 20:30 · 평일 10분, 주말·공휴일 13분 간격</span></div>
-        <div class="row"><b>ℹ️ 지도 위 🚌</b><span class="r">버스 정류장이에요. 운행 시간은 바뀔 수 있으니 학교 홈페이지 셔틀버스 안내에서 한 번 더 확인해 주세요.</span></div>
+        <details class="bus"><summary class="tap"><b>🚌 6-1 순환</b><span>본관 ↔ 동의대역</span></summary>
+          <p>동의대역 5번 출구 첫차 07:00 · 막차 본관 23:00, 동의대역 23:05<br>평일 10분, 주말·공휴일 15분 간격 · 방학에도 운행<br>동의대역 출발 08:30~11:00에는 도서관 정류장에 서지 않아요</p></details>
+        <details class="bus"><summary class="tap"><b>🚌 6 순환</b><span>본관 ↔ 가야1 치안센터</span></summary>
+          <p>본관 앞 첫차 07:00 · 막차 22:45<br>평일 10분, 주말·공휴일 15분 간격 · 방학에는 쉬어요</p></details>
+        <details class="bus"><summary class="tap"><b>🚐 9 마을버스</b><span>본관 ↔ 신주례LG아파트</span></summary>
+          <p>첫차 05:50 자연대 로터리 · 본관 막차 20:30<br>평일 10분, 주말·공휴일 13분 간격 · 자연대 입구에서 본관까지 갈 때도 탈 수 있어요</p></details>
+        <details class="bus"><summary class="tap"><b>🚍 110-1</b><span>시내 → 자연대입구</span></summary>
+          <p>부산 시내버스예요. 밤 11시까지 동의대학교 자연대입구까지 올라와요 (팀 확인)<br>다른 끝 정류장과 간격은 부산 버스정보시스템에서 확인해 주세요</p></details>
+        <div class="row"><b>ℹ️ 지도 위 🚌</b><span class="r">버스 정류장이에요. 눌러서 노선을 펼쳐 보세요. 시간은 바뀔 수 있으니 학교 홈페이지 셔틀버스 안내도 확인해 주세요.</span></div>
       </div>
       <div class="label recent-hint">🔍 검색창을 누르면 최근 검색이 펼쳐져요</div>
       <div class="label recent">최근 검색</div>
@@ -276,10 +281,11 @@ textarea.fld::placeholder{color:var(--sub)}
   <div class="dim" data-v="route">
     <div class="dialog" role="dialog" aria-label="길 고르기">
       <h3>어느 길로 갈까요?</h3>
-      <p>제1인문관까지 가는 길이 3개 있어요. 지름길은 건물 엘리베이터로 5층에 올라가 5층 출입구로 나가는 길이에요.</p>
+      <p>제1인문관까지 가는 길이 4개 있어요. 지름길은 건물 엘리베이터로 5층에 올라가 5층 출입구로 나가는 길이에요.</p>
       <button class="ropt best tap" onclick="goRoute('lib0')"><b>중앙도서관 엘리베이터 지름길</b><span>약 400 m · 6분</span><em>가장 빨라요</em></button>
       <button class="ropt tap" onclick="goRoute('sud0')"><b>수덕전 엘리베이터 지름길</b><span>약 420 m · 7분</span></button>
       <button class="ropt tap" onclick="goRoute('normal')"><b>큰길로 가기</b><span>약 520 m · 8분 · 오르막 있음</span></button>
+      <button class="ropt tap" onclick="goRoute('bus')"><b>교내 버스 타고 가기</b><span>자연대 입구 → 본관 버스 · 걷기 약 300 m · 약 12분 (기다림 포함)</span></button>
       <button class="btn ghost tap" onclick="setState(this,'normal')">취소</button>
     </div>
   </div>
@@ -303,12 +309,13 @@ textarea.fld::placeholder{color:var(--sub)}
   <div class="navb" data-v="go"><span class="ar">↑</span><div><div class="t">로터리에서 큰길 따라 직진</div><div class="d">중앙도서관 쪽으로 · 160 m</div></div></div>
   <div class="navb sc" data-v="sc"><span class="ar">🛗</span><div><div class="t">중앙도서관 엘리베이터로 5층</div><div class="d">5층 출입구로 나가면 인문관 가는 길 · 지름길</div></div></div>
   <div class="navb sc" data-v="sc2"><span class="ar">🛗</span><div><div class="t">수덕전 엘리베이터로 5층</div><div class="d">5층 출입구로 나가면 인문관 가는 길 · 지름길</div></div></div>
+  <div class="navb bs" data-v="bs"><span class="ar">🚌</span><div><div class="t">자연대 입구 정류장으로 가세요</div><div class="d">본관 가는 교내 버스를 타요 · 9번 마을버스 등</div></div></div>
   <div class="navb wa" data-v="off"><span class="ar">↺</span><div><div class="t">경로를 벗어났어요</div><div class="d">새 길을 찾았어요 · 왼쪽으로 돌아가세요</div></div></div>
   <div class="navb wa" data-v="jump"><span class="ar">📡</span><div><div class="t">위치가 정확하지 않아요</div><div class="d">건물 사이라 위치가 튀고 있어요</div></div><button class="mini tap" onclick="toast('위치를 다시 찾았어요');setState(this,'normal')">다시 찾기</button></div>
   <div class="navb wa" data-v="wrong"><span class="ar">🙅</span><div><div class="t">여긴 제2인문관이에요</div><div class="d">목적지는 붙어 있는 제1인문관 · 다시 안내할게요</div></div></div>
   <div class="navb" data-v="ent"><span class="ar">🚪</span><div><div class="t">제1인문관 입구에 도착했어요</div><div class="d">층별 지도로 이어서 안내해요</div></div></div>
   <div class="map" style="margin-top:-22px">
-    <svg viewBox="190.0 271 560 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="경로 안내 지도, 바라보는 방향이 위쪽"><g transform="rotate(-184 470 600)"><use href="#campusR"/><path d="M498 478 L470 600" fill="none" stroke="#b9c9c4" stroke-width="12" stroke-linecap="round"/><g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g data-v-svg="m2"><path d="M470 600 L470 690 L530 712" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M530 712 L590 735" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M590 735 L640 830 L655 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(184 660 700)"><rect x="590.0" y="684" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="660" y="706" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/><path d="M458 760 L470 848 L500 858" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 858 L555 866" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M555 866 L630 900 L650 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(184 610 830)"><rect x="540.0" y="814" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="610" y="836" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g transform="rotate(184 660 975)"><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text><rect x="612" y="902" width="96" height="38" rx="19" fill="#1d2b28"/><text x="660" y="928" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">목적지</text></g></g><g transform="translate(470 600)"><path d="M0 0 L-26 -64 A68 68 0 0 1 26 -64 Z" fill="#2f6fe4" fill-opacity=".3"/><circle r="32" fill="#2f6fe4" fill-opacity=".16"/><circle r="13" fill="#2f6fe4" stroke="#fff" stroke-width="5"/></g></svg>
+    <svg viewBox="190.0 271 560 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="경로 안내 지도, 바라보는 방향이 위쪽"><g transform="rotate(-184 470 600)"><use href="#campusR"/><path d="M498 478 L470 600" fill="none" stroke="#b9c9c4" stroke-width="12" stroke-linecap="round"/><g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g data-v-svg="m2"><path d="M470 600 L470 690 L530 712" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M530 712 L590 735" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M590 735 L640 830 L655 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(184 660 700)"><rect x="590.0" y="684" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="660" y="706" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/><path d="M458 760 L470 848 L500 858" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 858 L555 866" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M555 866 L630 900 L650 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(184 610 830)"><rect x="540.0" y="814" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="610" y="836" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(184 560 450)"><rect x="452.5" y="434" width="215" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="560" y="456" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">🚌 자연대 입구에서 타기</text></g><g transform="rotate(184 330 1100)"><rect x="245.0" y="1084" width="170" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="330" y="1106" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">🚌 본관에서 내리기</text></g></g><g transform="rotate(184 660 975)"><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text><rect x="612" y="902" width="96" height="38" rx="19" fill="#1d2b28"/><text x="660" y="928" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">목적지</text></g></g><g transform="translate(470 600)"><path d="M0 0 L-26 -64 A68 68 0 0 1 26 -64 Z" fill="#2f6fe4" fill-opacity=".3"/><circle r="32" fill="#2f6fe4" fill-opacity=".16"/><circle r="13" fill="#2f6fe4" stroke="#fff" stroke-width="5"/></g></svg>
     <button class="mapbtn tap" style="bottom:40px" aria-label="내 위치로 지도 맞추기" onclick="toast('내 위치로 지도를 맞췄어요')">◎</button>
     <span class="maplabel" style="top:auto;bottom:40px">네이버지도 참고 · 경로는 예시</span>
   </div>
@@ -319,6 +326,7 @@ textarea.fld::placeholder{color:var(--sub)}
     <div class="remain" data-v="rl1"><b>남은 거리 240 m</b><span>약 4분 · 지름길</span></div>
     <div class="remain" data-v="rs0"><b>남은 거리 420 m</b><span>약 7분 · 지름길</span></div>
     <div class="remain" data-v="rs1"><b>남은 거리 170 m</b><span>약 3분 · 지름길</span></div>
+    <div class="remain" data-v="rb"><b>약 12분</b><span>버스 · 기다림 포함</span></div>
     <div class="remain" data-v="r2"><b>남은 거리 400 m</b><span>약 7분</span></div>
     <div class="remain" data-v="r3"><b>건물 도착!</b><span>강의실까지 4층</span></div>
     <div class="prog"><i></i></div>
@@ -336,6 +344,12 @@ textarea.fld::placeholder{color:var(--sub)}
       <li><i>3</i>5층 출입구로 나가기</li>
       <li><i>4</i>인문관 가는 길 따라 제1인문관까지</li>
     </ol>
+    <ol class="steps" data-v="st3"><span class="h">버스 순서 · 자연대 입구 → 본관</span>
+      <li><i>1</i>자연대 입구 정류장까지 걷기</li>
+      <li><i>2</i>본관 가는 교내 버스 타기 (9번 마을버스 등, 시간은 내 위치 지도의 ‘교내 버스’)</li>
+      <li><i>3</i>대학본관 정류장에서 내리기</li>
+      <li><i>4</i>본관에서 제1인문관까지 걷기</li>
+    </ol>
     <button class="btn ghost tap" data-v="sw" onclick="setState(this,'pick')">다른 길로 바꾸기</button>
     <a class="btn tap" href="#2.2" data-v="fl">층별 지도 보기</a>
     <a class="btn ghost tap" href="#2.2" data-v="fg">층별 지도 보기</a>
@@ -347,6 +361,7 @@ textarea.fld::placeholder{color:var(--sub)}
       <button class="ropt best tap" onclick="goRoute('lib0')"><b>중앙도서관 엘리베이터 지름길</b><span>약 400 m · 6분</span><em>가장 빨라요</em></button>
       <button class="ropt tap" onclick="goRoute('sud0')"><b>수덕전 엘리베이터 지름길</b><span>약 420 m · 7분</span></button>
       <button class="ropt tap" onclick="goRoute('normal')"><b>큰길로 가기</b><span>약 520 m · 8분 · 오르막 있음</span></button>
+      <button class="ropt tap" onclick="goRoute('bus')"><b>교내 버스 타고 가기</b><span>자연대 입구 → 본관 버스 · 걷기 약 300 m · 약 12분 (기다림 포함)</span></button>
       <button class="btn ghost tap" onclick="setState(this,PREV20)">취소</button>
     </div>
   </div>
@@ -356,6 +371,7 @@ textarea.fld::placeholder{color:var(--sub)}
     <button onclick="setState(this,'shortcut')">지름길: 도서관 엘리베이터</button>
     <button onclick="setState(this,'sud0')">지름길 출발: 수덕전</button>
     <button onclick="setState(this,'shortcut2')">지름길: 수덕전 엘리베이터</button>
+    <button onclick="setState(this,'bus')">버스로 가기</button>
     <button onclick="setState(this,'offroute')">경로를 벗어남</button>
     <button onclick="setState(this,'jump')">위치가 튐</button>
     <button onclick="setState(this,'wrong')">잘못 들어간 건물</button>
@@ -454,7 +470,7 @@ function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.fi
 addEventListener("hashchange",show);show();
 /* 공통: 화면 안의 갈림길 모습 바꾸기. data-v 는 그 모습에서만 보임 */
 /* 화면별 갈림길 모습: VIEWS["화면ID"][모습] = 그 모습에서 보일 data-v 목록 */
-const VIEWS={"2.1":{normal:["list"],noresult:["list","noresult"],perm:["list","perm"],pin:["pin"]},"1.1":{normal:["away","dist","rt"],neighbor:["neighbor","dist","rt"],here:["here","inb"],confirm:["away","dist","rt","confirm"],route:["away","dist","rt","route"]},"2.0":{normal:["go","r1","m1","fg","nx","sw"],lib0:["go","rl0","m2","fg","st1","sw"],shortcut:["sc","rl1","m2","fg","st1","sw"],sud0:["go","rs0","m3","fg","st2","sw"],shortcut2:["sc2","rs1","m3","fg","st2","sw"],pick:["go","r1","m1","fg","nx","pick"],offroute:["off","r2","m1","fg","nx"],jump:["jump","r1","m1","fg","nx"],wrong:["wrong","r2","m1","fg","nx"],entrance:["ent","r3","m1","fl","nx"],entauto:["ent","r3","m1","nx","ea"]},"2.2":{normal:["w4","now1","arr"],neighbor:["nb","now1","arr"],arrive:["w4","now4","arr"]},"3.0":{normal:[],empty:["err"]}};
+const VIEWS={"2.1":{normal:["list"],noresult:["list","noresult"],perm:["list","perm"],pin:["pin"]},"1.1":{normal:["away","dist","rt"],neighbor:["neighbor","dist","rt"],here:["here","inb"],confirm:["away","dist","rt","confirm"],route:["away","dist","rt","route"]},"2.0":{normal:["go","r1","m1","fg","nx","sw"],lib0:["go","rl0","m2","fg","st1","sw"],shortcut:["sc","rl1","m2","fg","st1","sw"],sud0:["go","rs0","m3","fg","st2","sw"],shortcut2:["sc2","rs1","m3","fg","st2","sw"],pick:["go","r1","m1","fg","nx","pick"],bus:["bs","rb","m4","fg","st3","sw"],offroute:["off","r2","m1","fg","nx"],jump:["jump","r1","m1","fg","nx"],wrong:["wrong","r2","m1","fg","nx"],entrance:["ent","r3","m1","fl","nx"],entauto:["ent","r3","m1","nx","ea"]},"2.2":{normal:["w4","now1","arr"],neighbor:["nb","now1","arr"],arrive:["w4","now4","arr"]},"3.0":{normal:[],empty:["err"]}};
 let PREV20="normal";
 function setState(el,st){const s=el.closest(".screen");if(s.id==="2.0"&&st==="pick"&&s.dataset.state!=="pick")PREV20=s.dataset.state;s.dataset.state=st;paint(s);s.querySelectorAll(".alt button").forEach(b=>b.classList.toggle("on",(b.getAttribute("onclick")||"").includes("'"+st+"'")))}
 function paint(s){const on=(VIEWS[s.id]||{})[s.dataset.state]||[];s.querySelectorAll("[data-v]").forEach(e=>e.style.display=on.includes(e.dataset.v)?"":"none");const me=s.querySelector('[data-v-svg="me"]');if(me)me.style.display=s.dataset.state==="pin"?"none":"";s.querySelectorAll('[data-v-svg]:not([data-v-svg="me"])').forEach(g=>g.style.display=on.includes(g.dataset.vSvg)?"":"none")}
