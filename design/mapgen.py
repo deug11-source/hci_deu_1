@@ -43,7 +43,7 @@ H=184  # heading on 2.0 (travel direction, degrees clockwise from north)
 a=s.index('<defs>');b=s.index('</defs>',a)
 s=s[:a]+'<defs>'+campus('campus')+campus('campusR',H)+s[b:]
 # ---- overlays ----
-DEST=lambda rot=0: (f'<g{f" transform=\"rotate({rot} 660 975)\"" if rot else ""}><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text>'
+DEST=lambda rot=0: (f'<g class="dst9"{f" transform=\"rotate({rot} 660 975)\"" if rot else ""}><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text>'
                      '<rect x="612" y="902" width="96" height="38" rx="19" fill="#1d2b28"/><text x="660" y="928" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">목적지</text></g>')
 MAIN='M498 478 L470 600 L458 760 L455 860 L440 990 L490 1035 L600 990'
 SC_LIB=('M470 600 L470 690 L530 712','M530 712 L590 735','M590 735 L640 830 L655 945')   # outdoor, indoor(EV 5F), outdoor
@@ -72,21 +72,23 @@ svg11=('<svg viewBox="250 450 560 680" preserveAspectRatio="xMidYMid meet" role=
        '<use href="#campus"/><g data-v-svg="rt">'
        f'<path d="{MAIN}" fill="none" stroke="#0e7f6c" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'
        +sc_paths(SC_LIB,7)+sc_paths(SC_SUD,7)+tag(650,690,'도서관 엘리베이터 5층')+tag(600,820,'수덕전 엘리베이터 5층')+'</g>'
-       +DEST()+ME(498,478,180)+'</svg>')
+       +'<g class="gen"></g>'+DEST()+ME(498,478,180)+'</svg>')
 # 2.0 heading-up: me fixed at bottom-centre, map rotated so travel direction points up
 mx,my=470,600; VW,VH=560,470
 rot=f'rotate({-H} {mx} {my})'
 svg20=(f'<svg viewBox="{mx-VW/2} {my-VH*0.70:.0f} {VW} {VH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="경로 안내 지도, 바라보는 방향이 위쪽">'
-       f'<g transform="{rot}"><use href="#campusR"/>'
+       f'<g class="rotg" transform="{rot}"><use href="#campusR"/>'
        '<path d="M498 478 L470 600" fill="none" stroke="#b9c9c4" stroke-width="12" stroke-linecap="round"/>'
        '<g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>'
        '<g data-v-svg="m2">'+sc_paths(SC_LIB,11,True)+tag(660,700,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/>'+sc_paths(SC_SUD,11,True)+tag(610,830,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
        '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(560,450,'🚌 자연대 입구에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
-       +DEST(H)+'</g>'
+       +'<g class="gen"></g>'+DEST(H)+'</g>'
        f'<g transform="translate({mx} {my})">{ME_UP}</g></svg>')
 def rep(s,mark,new):
     i=s.index(mark);a=s.index('<svg',i);b=s.index('</svg>',a)+6;return s[:a]+new+s[b:]
+import json
+s=re.sub(r'const MAPDATA=.*?;/\*MAPDATA\*/','const MAPDATA='+json.dumps({'roads':roads,'bld':B,'H':H},ensure_ascii=False,separators=(',',':'))+';/*MAPDATA*/',s)
 s=rep(s,'id="2.1"',svg21);s=rep(s,'id="1.1"',svg11);s=rep(s,'id="2.0"',svg20)
 open(p,'w').write(s)

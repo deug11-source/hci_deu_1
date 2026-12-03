@@ -26,7 +26,7 @@ F2={
 A0,A1=10,780      # 제2인문관
 LINK=(A1,X0)      # 연결 통로
 W=X1+10
-def row(items,y0,y1,dest,x0=None,x1=None):
+def row(items,y0,y1,dest,x0=None,x1=None,bid='1'):
     x0=X0 if x0 is None else x0; x1=X1 if x1 is None else x1
     ps=[parse(t) for t in items]; tot=sum(w for _,_,w in ps); x=x0; out=[]; pos={}
     for name,typ,w in ps:
@@ -42,7 +42,8 @@ def row(items,y0,y1,dest,x0=None,x1=None):
             out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="{fill}" stroke="#9fb3ad" stroke-width="2"/>')
         else:
             sw=4 if name==dest else 2
-            out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="{fill}" stroke="{"#fff" if name==dest else "#9fb3ad"}" stroke-width="{sw}"/>')
+            rid=f' data-room="{bid}-{name}" data-fill="{C.get(typ,"#fff")}"' if typ not in ('O',) else ''
+            out.append(f'<rect x="{x:.0f}" y="{y0}" width="{ww:.0f}" height="{y1-y0}" fill="{fill}" stroke="{"#fff" if name==dest else "#9fb3ad"}" stroke-width="{sw}"{rid}/>')
             if typ=='O' and name=='OPEN': out.append(f'<line x1="{x:.0f}" y1="{y0}" x2="{x+ww:.0f}" y2="{y1}" stroke="#9fb3ad" stroke-width="2"/><line x1="{x+ww:.0f}" y1="{y0}" x2="{x:.0f}" y2="{y1}" stroke="#9fb3ad" stroke-width="2"/>')
             elif ww>=len(name)*15+8: out.append(f'<text x="{x+ww/2:.0f}" y="{(y0+y1)/2+9:.0f}" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">{name}</text>')
             else:
@@ -53,7 +54,7 @@ def row(items,y0,y1,dest,x0=None,x1=None):
 def plan(n,dest=None,me=None,route=False):
     top,bot=F[n]; top2,bot2=F2[n]
     t,tp=row(top,*TOP,dest); b,bp=row(bot,*BOT,dest)
-    t2,tp2=row(top2,*TOP,None,A0,A1); b2,_=row(bot2,*BOT,None,A0,A1)
+    t2,tp2=row(top2,*TOP,None,A0,A1,'2'); b2,_=row(bot2,*BOT,None,A0,A1,'2')
     s=[f'<svg viewBox="0 0 {W} 380" role="img" aria-label="제2인문관과 제1인문관 {n}층 평면도 (연결 통로로 이어짐)">',
        f'<rect x="{A0}" y="{TOP[0]}" width="{A1-A0}" height="{BOT[1]-TOP[0]}" rx="10" fill="#F0FFF0" stroke="#5b6b67" stroke-width="3"/>',t2,b2,
        f'<rect x="{A0}" y="{COR[0]}" width="{A1-A0}" height="{COR[1]-COR[0]}" fill="#fff"/><text x="{A0+10}" y="{COR[0]+29}" font-size="18" font-weight="900" fill="#5b6b67">제2인문관 복도</text>',
@@ -64,14 +65,15 @@ def plan(n,dest=None,me=None,route=False):
        f'<text x="{(A1+X0)/2:.0f}" y="{COR[0]-14}" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6fe4">연결</text><text x="{(A1+X0)/2:.0f}" y="{COR[1]+26}" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6fe4">통로</text>']
     ex,ew=tp2['EV']; evx=ex+ew/2
     if route and dest in bp:
+        s.append('<g class="rtg">')
         dx,dw=bp[dest]; cy=COR[0]+23
         s.append(f'<path d="M{evx:.0f} {TOP[1]} L{evx:.0f} {cy} L{dx+dw/2:.0f} {cy} L{dx+dw/2:.0f} {BOT[0]+6}" fill="none" stroke="#0e7f6c" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round"/>')
         ax=(A1+X0)/2
         s.append(f'<path d="M{ax-12:.0f} {cy-12} L{ax+12:.0f} {cy} L{ax-12:.0f} {cy+12} Z" fill="#0e7f6c"/>')
         s.append(f'<circle cx="{evx:.0f}" cy="{TOP[1]}" r="11" fill="#2f6fe4" stroke="#fff" stroke-width="4"/>')
-        s.append(f'<g transform="translate({evx-128:.0f} {cy})"><rect x="0" y="-16" width="112" height="32" rx="16" fill="#2f6fe4"/><text x="56" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">내린 곳 →</text></g>')
+        s.append(f'<g transform="translate({evx-128:.0f} {cy})"><rect x="0" y="-16" width="112" height="32" rx="16" fill="#2f6fe4"/><text x="56" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">내린 곳 →</text></g></g>')
     if dest in bp:
-        dx,dw=bp[dest]; s.append(f'<rect x="{dx+dw/2-46:.0f}" y="{BOT[0]+86}" width="92" height="32" rx="16" fill="#1d2b28"/><text x="{dx+dw/2:.0f}" y="{BOT[0]+108}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">목적지</text>')
+        dx,dw=bp[dest]; s.append(f'<g class="dlab"><rect x="{dx+dw/2-46:.0f}" y="{BOT[0]+86}" width="92" height="32" rx="16" fill="#1d2b28"/><text x="{dx+dw/2:.0f}" y="{BOT[0]+108}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">목적지</text></g>')
     s.append('</svg>')
     return ''.join(s)
 W4='<div class="warnc" data-v="w4">🛗 엘리베이터는 붙어 있는 <b>제2인문관</b>에만 있어요. 제2인문관 엘리베이터로 <b>4층</b>에 내려 <b>연결 통로</b>로 건너오면 바로 앞이 <b>계단 옆 401호</b>예요. 계단으로 가면 제1인문관 <b>통로 쪽 끝 계단</b>으로 4층까지 올라가세요.</div>'
@@ -91,6 +93,15 @@ if __name__=='__main__':
     sec=sec.replace("floorPick(this.closest('.screen').querySelectorAll('.floors button')[3],'3','3F')","floorPick(this.closest('.screen').querySelectorAll('.floors button')[0],'1','1F')")
     sec=re.sub(r'<div class="warnc" data-v="w4">.*?</div>',W4,sec,flags=re.S)
     h=h[:a]+sec+h[b:]
+    rooms=[]
+    for bid,FF in (('1',F),('2',F2)):
+        for n,(tp,bt) in FF.items():
+            for it in tp+bt:
+                nm,typ,_=parse(it)
+                if typ in ('ST','WC','EV','O') or nm=='-': continue
+                rooms.append([bid,nm,n])
+    import json
+    h=re.sub(r'const ROOMS=.*?;/\*ROOMS\*/','const ROOMS='+json.dumps(rooms,ensure_ascii=False,separators=(',',':'))+';/*ROOMS*/',h)
     h=h.replace('"2.2":{normal:["w4","now1"],neighbor:["nb","now3"],arrive:["w4","now4","arr"]}','"2.2":{normal:["w4","now1"],neighbor:["nb","now1"],arrive:["w4","now4","arr"]}')
     h=h.replace('d.style.display=d.dataset.plan===k?(k==="x"?"flex":"block"):"none"','d.style.display=d.dataset.plan===k?"block":"none"')
     h=h.replace('<span>4층 · 오른쪽 동 끝, 여기가 찾던 강의실이에요</span>','<span>4층 복도 끝 계단 옆 · 광고홍보학과 BTL 광고실습실이에요</span>')
