@@ -62,7 +62,7 @@ def plan(n,dest=None,me=None,route=False):
         ax=(midx+dx+dw/2)/2; d=-1 if dx+dw/2<midx else 1
         s.append(f'<path d="M{ax-d*12:.0f} {COR[0]+8} L{ax+d*12:.0f} {COR[0]+20} L{ax-d*12:.0f} {COR[0]+32} Z" fill="#0e7f6c"/>')
         s.append(f'<circle cx="{midx:.0f}" cy="{BOT[0]-4}" r="11" fill="#2f6fe4" stroke="#fff" stroke-width="4"/>')
-        s.append(f'<g transform="translate({midx+16:.0f} {BOT[0]-34})"><rect x="0" y="-15" width="168" height="30" rx="15" fill="#2f6fe4"/><text x="84" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">엘리베이터 내린 곳</text></g>')
+        s.append(f'<g transform="translate({min(midx+16,592-168):.0f} {BOT[0]-34})"><rect x="0" y="-15" width="168" height="30" rx="15" fill="#2f6fe4"/><text x="84" y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">엘리베이터 내린 곳</text></g>')
     if dest in bp:
         dx,dw=bp[dest]; s.append(f'<rect x="{dx+dw/2-46:.0f}" y="{BOT[0]+86}" width="92" height="32" rx="16" fill="#1d2b28"/><text x="{dx+dw/2:.0f}" y="{BOT[0]+108}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">목적지</text>')
     if me:
