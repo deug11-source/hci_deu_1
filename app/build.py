@@ -30,8 +30,6 @@ if 'name="viewport"' not in h:
 rep('<button id="idx">화면 목록</button><div id="list"></div>', '<div id="list" hidden></div><button id="idx" hidden></button>')
 h = re.sub(r'\s*<div class="status"><span>9:41</span><span>●●●</span></div>', '', h)
 rep('if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");', '')
-# 검색창 안내 문구는 좁은 휴대폰에서도 다 보이게 짧게
-h = re.sub(r'placeholder="건물·강의실 검색 \(예:[^"]*"', 'placeholder="건물·강의실 검색 (예: 412)"', h)
 # 시연 문구 정리
 h = h.replace('네이버지도 참고 · 경로는 예시', '지도: 네이버지도 참고')
 h = h.replace(' (경로는 예시)', '')

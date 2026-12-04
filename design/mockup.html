@@ -218,6 +218,7 @@ textarea.fld::placeholder{color:var(--sub)}
 .plan .fl{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
 /* 지도 글자가 아래 창 가장자리에 가리지 않게: 창을 지도 아래에 붙임 */
 .sheet{margin-top:10px}
+.search input::placeholder{font-size:15px}
 #idx,#list{display:none!important}</style></head><body>
 <div id="list" hidden></div><button id="idx" hidden></button>
 <div class="device">
@@ -230,7 +231,7 @@ textarea.fld::placeholder{color:var(--sub)}
     <button class="meta tap" onclick="toast('지금은 동의대 가야캠퍼스만 있어요')">동의대 가야캠퍼스 ▾</button>
   </div>
   <form class="pad" onsubmit="event.preventDefault();s21search(this)">
-    <label class="search">🔍<input name="q" onfocus="this.closest('.screen').classList.add('typing');sugg(this.value)" oninput="sugg(this.value)" onblur="const sc=this.closest('.screen');setTimeout(()=>sc.classList.remove('typing'),250)" placeholder="건물·강의실 검색 (예: 공학관, 412호)" autocomplete="off" aria-label="건물 번호나 강의실 검색"><button class="go tap" aria-label="검색">검색</button></label>
+    <label class="search">🔍<input name="q" onfocus="this.closest('.screen').classList.add('typing');sugg(this.value)" oninput="sugg(this.value)" onblur="const sc=this.closest('.screen');setTimeout(()=>sc.classList.remove('typing'),250)" placeholder="검색 (예: 인문관412호)" autocomplete="off" aria-label="건물 번호나 강의실 검색"><button class="go tap" aria-label="검색">검색</button></label>
     <div class="chips" role="group" aria-label="지도에 보여줄 것">
       <button type="button" class="chip tap" onclick="pick(this)">건물</button>
       <button type="button" class="chip tap" onclick="pick(this)" data-amen="1">편의시설</button>
