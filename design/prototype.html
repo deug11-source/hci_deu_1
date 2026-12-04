@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>여기맞캠? 프로토타입</title>
 <style>
-:root{--main:#14a38b;--main-strong:#0e7f6c;--main-soft:#e6f7f3;--accent:#ff9f6e;--accent-soft:#fff1e8;--accent-ink:#9a4a1c;--me:#2f6fe4;--bg:#F0FFF0;--card:#FFF5EE;--text:#1d2b28;--sub:#5b6b67;--line:#d8eedb;--warn-bg:#fff6d9;--warn-text:#6b4b00;--radius:28px}
+:root{--main:#14a38b;--main-strong:#0e7f6c;--main-soft:#e6f7f3;--accent:#ff9f6e;--accent-soft:#fff1e8;--accent-ink:#9a4a1c;--me:#2f6fe4;--bg:#ffffff;--card:#FFF5EE;--text:#1d2b28;--sub:#5b6b67;--line:#d8eedb;--warn-bg:#fff6d9;--warn-text:#6b4b00;--radius:28px}
 *{box-sizing:border-box}body{margin:0;background:#eceef1;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--text)}
 .device{width:390px;max-width:100%;min-height:780px;margin:24px auto;background:var(--bg);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;position:relative}
 .screen{display:none;min-height:780px}.screen.on{display:block}
@@ -69,7 +69,7 @@ a{color:inherit}
 .btns{display:flex;flex-direction:column;gap:8px}
 /* 귀여운 테마: 연두빛 화면(#F0FFF0) 위에 살구빛 카드(#FFF5EE), 동글동글한 모양 */
 body{background:#FFF5EE}
-.device{border:6px solid #fff;box-shadow:0 14px 40px rgba(255,159,110,.25),0 2px 0 #ffe2d0;border-radius:40px}
+.device{border:10px solid #111;box-shadow:0 14px 40px rgba(0,0,0,.18);border-radius:44px}
 .status{padding-top:14px}
 .topbar .title{display:inline-flex;align-items:center;gap:6px;font-size:22px;color:var(--main-strong)}
 .topbar .title::before{content:"";width:30px;height:30px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:var(--accent);box-shadow:inset 0 0 0 8px var(--accent),inset 0 0 0 30px #fff}
@@ -202,7 +202,6 @@ textarea.fld::placeholder{color:var(--sub)}
 .navb .ar.mf{background:#fff;padding:0}.navb .ar.mf .mface{width:52px}
 .errmsg.mbubble{align-items:flex-end;gap:10px}.errmsg .say{background:var(--accent-soft);border:2px solid #ffd8c2;border-radius:18px 18px 18px 6px;padding:8px 12px}
 .zoom{position:absolute;right:14px;top:72px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #c8efe2;border:2px solid #c8efe2;z-index:5}.zoom button{width:48px;height:48px;border:0;background:#fff;font-size:24px;font-weight:900;color:var(--main-strong);cursor:pointer}.zoom button+button{border-top:2px solid #e3efe9}.zoomable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.homepill{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--main-strong);font:inherit;font-size:15px;font-weight:800;box-shadow:0 3px 0 #c8efe2;cursor:pointer;z-index:3}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device">
@@ -322,11 +321,14 @@ textarea.fld::placeholder{color:var(--sub)}
 </section>
 <section class="screen" id="2.0" data-name="경로 안내" data-state="normal">
   <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="topbar">
+    <a class="back tap" href="#2.1" aria-label="홈으로, 내 위치 지도" onclick="event.preventDefault();goHome()">‹ 홈으로</a>
+    <span class="meta">길 안내</span>
+  </div>
   <div class="navb" data-v="nv" id="nv"><span class="ar">↑</span><div><div class="t"></div><div class="d"></div></div></div>
-  <div class="map" style="margin-top:-22px">
+  <div class="map" style="margin-top:-12px">
     <svg viewBox="190.0 271 560 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="경로 안내 지도, 북쪽이 위"><g class="rotg" transform="rotate(-180 470 600)"><use href="#campusR"/><path d="M498 478 L470 600" fill="none" stroke="#b9c9c4" stroke-width="12" stroke-linecap="round"/><g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g data-v-svg="m2"><path d="M470 600 L470 690 L530 712" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M530 712 L590 735" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M590 735 L640 830 L655 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(180 660 700)"><rect x="590.0" y="684" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="660" y="706" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/><path d="M458 760 L470 848 L500 858" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 858 L555 866" fill="none" stroke="#ff9f6e" stroke-width="13" stroke-dasharray="3 11" stroke-linecap="round"/><path d="M555 866 L630 900 L650 945" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><g transform="rotate(180 610 830)"><rect x="540.0" y="814" width="140" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="610" y="836" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">엘리베이터 5층</text></g></g><g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(180 560 450)"><rect x="430.0" y="434" width="260" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="560" y="456" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">🚌 동의대학교자연대학에서 타기</text></g><g transform="rotate(180 330 1100)"><rect x="245.0" y="1084" width="170" height="32" rx="16" fill="#fff" stroke="#ff9f6e" stroke-width="2.5"/><text x="330" y="1106" text-anchor="middle" font-size="16" font-weight="800" fill="#9a4a1c">🚌 본관에서 내리기</text></g></g><g class="gen"></g><g class="dst9" transform="rotate(180 660 975)"><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text><rect x="612" y="902" width="96" height="38" rx="19" fill="#1d2b28"/><text x="660" y="928" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">목적지</text></g></g><g transform="translate(470 600)"><g id="me20"><path d="M0 0 L-26 -64 A68 68 0 0 1 26 -64 Z" fill="#2f6fe4" fill-opacity=".3"/><circle r="32" fill="#2f6fe4" fill-opacity=".16"/><circle r="13" fill="#2f6fe4" stroke="#fff" stroke-width="5"/></g></g></svg>
     <button class="mapbtn tap" style="bottom:40px" aria-label="내 위치로 지도 맞추기" onclick="toast('내 위치로 지도를 맞췄어요')">◎</button>
-    <button class="homepill homebtn tap" style="position:absolute;left:14px;top:96px" aria-label="길안내 멈추고 홈으로" onclick="goHome()">⌂ 홈</button>
     <span class="maplabel" style="top:auto;bottom:40px">네이버지도 참고 · 경로는 예시</span>
   </div>
   <div class="sheet">
@@ -353,9 +355,8 @@ textarea.fld::placeholder{color:var(--sub)}
 <section class="screen" id="2.2" data-name="건물 상세 / 층별 지도" data-state="normal">
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar">
-    <a class="back tap" href="#2.0" aria-label="뒤로" onclick="event.preventDefault();location.hash=B22">‹ 뒤로</a>
-    <span class="meta">층별 안내</span>
-    <button class="homepill tap" style="margin-left:8px" aria-label="길안내 멈추고 홈으로" onclick="goHome()">⌂ 홈</button>
+    <a class="back tap" href="#2.1" aria-label="홈으로, 내 위치 지도" onclick="event.preventDefault();goHome()">‹ 홈으로</a>
+    <a class="meta tap" href="#2.0" aria-label="들어오기 전 화면으로" onclick="event.preventDefault();location.hash=B22" style="text-decoration:none;color:var(--main-strong);font-weight:700">‹ 뒤로</a>
   </div>
   <div class="pad">
     <div class="floors" role="tablist" aria-label="층 고르기">
@@ -388,7 +389,7 @@ textarea.fld::placeholder{color:var(--sub)}
 <section class="screen" id="2.4" data-name="도착 완료">
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="topbar">
-    <a class="back tap" href="#2.1" aria-label="홈으로, 내 위치 지도">‹ 홈으로</a>
+    <a class="back tap" href="#2.1" aria-label="홈으로, 내 위치 지도" onclick="event.preventDefault();goHome()">‹ 홈으로</a>
     <span class="meta">도착 완료</span>
   </div>
   <div class="arrive">
@@ -546,7 +547,7 @@ function panTo(p,now,dir){const g=$("2.0").querySelector(".rotg"),r=(g.dataset.r
     const rx=cx+Math.cos(ar)*dx-Math.sin(ar)*dy,ry=cy+Math.sin(ar)*dx+Math.cos(ar)*dy;g.setAttribute("transform",`translate(${(cx-rx).toFixed(1)} ${(cy-ry).toFixed(1)}) rotate(${a.toFixed(1)} ${cx} ${cy})`);
     L.forEach(el=>el.setAttribute("transform",`rotate(${(-a).toFixed(1)} ${el.dataset.lr})`));if(k<1)requestAnimationFrame(step);else{ANG=A;g._p=p}};now?step(0):requestAnimationFrame(step)}
 /* 길안내 중 홈으로: 자동 전환 타이머를 멈추고 첫 화면으로 */
-function goHome(){clearTimeout(TMR);location.hash="#2.1";toast("길안내를 멈추고 홈으로 왔어요")}
+function goHome(){clearTimeout(TMR);const was=/^#2\.[02]$/.test(location.hash);location.hash="#2.1";if(was)toast("길안내를 멈추고 홈으로 왔어요")}
 function startNav(b){if(DST.hum)setState(b,"route");else goRoute("gen")}
 /* --- 검색: 모든 건물 + 제1·2인문관 강의실 + 편의시설 --- */
 let LAST=[];
