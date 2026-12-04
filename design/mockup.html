@@ -206,6 +206,15 @@ textarea.fld::placeholder{color:var(--sub)}
 .navb .ar.mf{background:#fff;padding:0}.navb .ar.mf .mface{width:52px}
 .errmsg.mbubble{align-items:flex-end;gap:10px}.errmsg .say{background:var(--accent-soft);border:2px solid #ffd8c2;border-radius:18px 18px 18px 6px;padding:8px 12px}
 .zoom{position:absolute;right:14px;top:72px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #c8efe2;border:2px solid #c8efe2;z-index:5}.zoom button{width:48px;height:48px;border:0;background:#fff;font-size:24px;font-weight:900;color:var(--main-strong);cursor:pointer}.zoom button+button{border-top:2px solid #e3efe9}.zoomable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+
+/* 하단 창 여닫기: 손잡이를 누르거나 위아래로 밀기. 대화창은 바깥을 누르거나 아래로 밀면 닫힘 */
+.grabb{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:8px 0 4px;margin:-8px 0 -4px;cursor:pointer;min-height:30px;touch-action:none;font:inherit}
+.grabb:focus-visible{outline:3px solid var(--main);outline-offset:2px;border-radius:12px}
+.grabb .gl{display:none;font-size:13px;font-weight:800;color:var(--main-strong)}
+.sheet.min .grabb .gl{display:block}
+.sheet.min>*:not(.grabb):not(.peek){display:none!important}
+.sheet.min{padding-bottom:12px}
+.dialog .grabb{margin:-14px 0 -2px}
 #idx,#list{display:none!important}</style></head><body>
 <div id="list" hidden></div><button id="idx" hidden></button>
 <div class="device">
@@ -287,7 +296,7 @@ textarea.fld::placeholder{color:var(--sub)}
   </div>
   <div class="sheet">
     <div class="grab"></div>
-    <div class="dest">
+    <div class="dest peek">
       <span class="tag">목적지</span>
       <h2 id="h11">제1인문관 · 401호</h2>
       <div class="floor" id="f11"><b>4층</b> · 지도에서 피치색으로 표시한 건물 (9번)</div>
@@ -297,7 +306,7 @@ textarea.fld::placeholder{color:var(--sub)}
     <div class="where no mbubble" data-v="away"><span class="mascot" style="width:74px" aria-hidden="true"></span><div class="say">지금 <b>지천관 앞 로터리</b>에 있어요. 목적지 건물이 아니에요.</div></div>
     <div class="where nb mbubble" data-v="neighbor"><span class="mascot surprised" style="width:74px" aria-hidden="true"></span><div class="say">지금 <b>제2인문관</b>에 있어요. 목적지는 붙어 있는 <b>제1인문관</b>이에요.</div></div>
     <div class="where ok mbubble" data-v="here"><span class="mascot happy" style="width:74px" aria-hidden="true"></span><div class="say"><b>지금 이 건물이에요.</b> 층별 지도로 강의실까지 안내해요.</div></div>
-    <div class="btns">
+    <div class="btns peek">
       <button class="btn tap" data-v="away" onclick="startNav(this)">길찾기 시작</button>
       <a class="btn tap" href="#2.2" data-v="neighbor">연결 통로로 길찾기</a>
       <a class="btn tap" href="#2.2" data-v="here">층별 지도 보기</a>
@@ -337,8 +346,8 @@ textarea.fld::placeholder{color:var(--sub)}
   </div>
   <div class="sheet">
     <div class="grab"></div>
-    <div class="remain" data-v="rv" id="rv"><b></b><span></span></div>
-    <div class="prog"><i id="pg"></i></div>
+    <div class="remain peek" data-v="rv" id="rv"><b></b><span></span></div>
+    <div class="prog peek"><i id="pg"></i></div>
     <div class="next mbubble" data-v="sv"><span class="mascot" id="m20" style="width:64px" aria-hidden="true"></span><span class="say" id="say20">번호를 누르면 그 구간을 지도에서 보여줘요</span></div>
     <ol class="steps" data-v="sv" id="sv"></ol>
     <button class="btn ghost tap" data-v="sw" onclick="setState(this,'pick')">다른 길로 바꾸기</button>
@@ -633,4 +642,18 @@ Z.sv.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;const o=P
   const s=zpt(e)[2];Z.vb[0]-=(e.clientX-o[0])/s;Z.vb[1]-=(e.clientY-o[1])/s;zset()});
 ["pointerup","pointercancel"].forEach(t=>Z.sv.addEventListener(t,e=>{PT.delete(e.pointerId);if(PT.size<2)PD=0}));
 Z.sv.addEventListener("wheel",e=>{e.preventDefault();const m=zpt(e);zoomBy(e.deltaY>0?1.15:1/1.15,m[0],m[1])},{passive:false});
+
+/* 하단 창 여닫기 */
+function setSheet(sh,open){sh.classList.toggle("min",!open);const g=sh.querySelector(".grabb");g.setAttribute("aria-expanded",open);g.setAttribute("aria-label",open?"아래 창 접기":"아래 창 펼치기")}
+function closeDlg(dim){const c=[...dim.querySelectorAll(".btn.ghost")].find(b=>b.textContent.trim()==="취소");if(c)c.click();else setState(dim,"normal")}
+function swipe(el,onDown,onUp,onTap){let y0=null,moved=false;el.addEventListener("pointerdown",e=>{y0=e.clientY;moved=false;el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointerup",e=>{if(y0===null)return;const dy=e.clientY-y0;y0=null;if(dy>30){moved=true;onDown()}else if(dy<-30){moved=true;onUp()}});
+  el.addEventListener("click",e=>{if(moved){moved=false;return}onTap()})}
+document.querySelectorAll(".sheet").forEach(sh=>{const old=sh.querySelector(":scope>.grab"),g=document.createElement("button");g.type="button";g.className="grabb";
+  g.innerHTML='<i class="grab"></i><span class="gl">▲ 펼치기</span>';old.replaceWith(g);setSheet(sh,true);
+  swipe(g,()=>setSheet(sh,false),()=>setSheet(sh,true),()=>setSheet(sh,sh.classList.contains("min")))});
+document.querySelectorAll(".dim").forEach(dim=>{const d=dim.querySelector(".dialog"),g=document.createElement("button");g.type="button";g.className="grabb";g.setAttribute("aria-label","창 닫기");
+  g.innerHTML='<i class="grab"></i>';d.prepend(g);swipe(g,()=>closeDlg(dim),()=>{},()=>closeDlg(dim));
+  dim.addEventListener("click",e=>{if(e.target===dim)closeDlg(dim)})});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;const dim=[...document.querySelectorAll(".screen.on .dim")].find(x=>getComputedStyle(x).display!=="none");if(dim)closeDlg(dim)});
 </script></body></html>
