@@ -1,13 +1,13 @@
-import re
+import re,math
 p='design/prototype.html';s=open(p).read()
 # official names/numbers (deu.ac.kr campus map). Positions: Naver Map labels; * = placed from the school guide map (estimate)
 B=[('23','정보공학관',803,127),('21','건윤관',695,232),('20','산학협력관',682,322),('22','공학관',760,403),('17','음악관',425,363),
    ('19','지천관',610,438),('18','창의관',610,518),('16','생활과학관',330,517),('15','의료보건관',352,648),('12','중앙도서관',560,722),
-   ('11','효민체육관',770,720),('13','성파글로벌관',366,766),('14','제2효민생활관',150,705),('25','학생군사교육단',955,800),
+   ('11','효민체육관',770,720),('13','성파글로벌관',366,766),('14','제2효민생활관',140,705),('25','학생군사교육단',955,800),
    ('8','수덕전',525,860),('10','제2인문관',725,850),('9','제1인문관',660,975),('26','행복기숙사',354,870),
-   ('5','국제관',205,950),('7','상영관',470,1015),('6','동의스포츠센터',552,1104),('','효민원',300,1055),
+   ('5','국제관',205,950),('7','상영관',512,972),('6','동의스포츠센터',566,1104),('','효민원',300,1055),
    ('3','상경관',205,1150),('1','대학본관',360,1180),('2','법정관',520,1205),('24','제1효민생활관',1010,520)]
-FS=19
+FS=18
 FPW,FPH=14,80  # 건물 블록 = 이름표 폭+14, 높이 80
 def wd(n,nm): return (len(nm)+(len(n)*0.6+0.5 if n else 0))*FS*0.98+28
 roads=['M490 -40 L490 240 L492 450','M492 450 L470 600 L458 760 L455 860 L440 990 L418 1120 L408 1215',
@@ -15,7 +15,33 @@ roads=['M490 -40 L490 240 L492 450','M492 450 L470 600 L458 760 L455 860 L440 99
        'M330 1205 L520 1235','M440 990 L490 1035 L572 985 L620 900 L658 816 L680 724 L695 617','M470 600 L512 603 L695 617 L905 632',
        'M545 1250 L597 1129 L711 1037 L784 942 L826 801 L884 668 L905 632 L931 564 L890 320',
        'M492 450 L670 455 L720 370 L770 250 L800 90','M490 240 L510 330 L640 345 L655 250','M270 960 L455 880']
-def campus(gid,rot=0):
+# 건물 모양 (가로 w, 세로 h, 두께 t, 기울기 각도). 네이버 지도 모양을 보고 임의로 정함
+def _R(w,h,t=0): return [[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]]
+def _L(w,h,t): return [[(-w/2,-h/2),(w/2,-h/2),(w/2,-h/2+t),(-w/2+t,-h/2+t),(-w/2+t,h/2),(-w/2,h/2)]]
+def _J(w,h,t): return [[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(w/2-t,h/2),(w/2-t,-h/2+t),(-w/2,-h/2+t)]]
+def _U(w,h,t): return [[(-w/2,-h/2),(-w/2+t,-h/2),(-w/2+t,h/2-t),(w/2-t,h/2-t),(w/2-t,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]]
+def _T(w,h,t): return [[(-w/2,-h/2),(w/2,-h/2),(w/2,-h/2+t),(t/2,-h/2+t),(t/2,h/2),(-t/2,h/2),(-t/2,-h/2+t),(-w/2,-h/2+t)]]
+def _O(w,h,t): return _R(w,h)+[[(-w/2+t,-h/2+t),(-w/2+t,h/2-t),(w/2-t,h/2-t),(w/2-t,-h/2+t)]]
+def _E(w,h,t):
+    q=(w-t)/2; return [[(-w/2,h/2),(-w/2,-h/2),(-w/2+t,-h/2),(-w/2+t,h/2-t),(-t/2,h/2-t),(-t/2,-h/2),(t/2,-h/2),(t/2,h/2-t),(w/2-t,h/2-t),(w/2-t,-h/2),(w/2,-h/2),(w/2,h/2)]]
+def _S(w,h,t): return [[(-w/2,-h/2),(w/6,-h/2),(w/6,-h/2+t),(w/2,-h/2+t),(w/2,h/2),(-w/6,h/2),(-w/6,h/2-t),(-w/2,h/2-t)]]
+SH={'정보공학관':(_L,170,96,44,0),'건윤관':(_R,130,58,0,-12),'산학협력관':(_T,170,84,40,0),'공학관':(_J,92,150,42,8),
+    '음악관':(_U,130,88,38,0),'지천관':(_S,190,64,36,0),'창의관':(_R,210,50,0,-4),'생활과학관':(_E,190,86,34,0),
+    '의료보건관':(_L,200,86,40,180),'중앙도서관':(_O,150,104,40,0),'효민체육관':(_R,180,82,0,-14),'성파글로벌관':(_R,212,60,0,3),
+    '제2효민생활관':(_U,196,86,40,180),'학생군사교육단':(_L,210,80,38,16),'수덕전':(_J,104,170,52,6),'제2인문관':(_R,130,46,0,-70),
+    '제1인문관':(_R,140,50,0,-62),'행복기숙사':(_O,168,92,36,0),'국제관':(_U,150,92,40,-8),'상영관':(_R,96,38,0,-28),
+    '동의스포츠센터':(_R,196,62,0,-6),'상경관':(_L,148,88,40,0),'대학본관':(_U,200,86,38,180),'법정관':(_J,150,84,40,0),'제1효민생활관':(_T,230,82,40,0)}
+GARDEN={'효민원'}
+def shape_d(nm,x,y):
+    f,w,h,t,ang=SH[nm]; c,s_=math.cos(math.radians(ang)),math.sin(math.radians(ang))
+    out=''
+    for poly in f(w,h,t):
+        pts=[(x+px*c-py*s_,y+px*s_+py*c) for px,py in poly]
+        out+='M'+' L'.join(f'{a:.0f} {b:.0f}' for a,b in pts)+' Z'
+    return out
+STOPS=[(510,470),(460,512),(453,858),(432,926),(417,1093),(722,619)]
+STOPL=[(392,468,'동의대학교자연대학'),(443,892,'동의대학교도서관'),(417,1124,'본관'),(722,590,'효민체육관 앞 · 9번 가끔')]
+def campus(gid,rot=0,stops=True):
     g=[f'<g id="{gid}">','<rect x="-600" y="-600" width="2300" height="2700" fill="#e2f7e6"/>',
        '<path d="M190 70 L470 0 L500 250 L520 330 L640 120 L780 30 L860 80 L900 300 L1080 520 L1060 860 L760 1000 L640 1050 L560 1320 L300 1460 L170 1300 L160 900 L210 620 L380 300 Z" fill="#d6f0dc"/>']
     def lab(x,y,txt,fs,col):
@@ -24,30 +50,31 @@ def campus(gid,rot=0):
     g.append('<ellipse cx="1000" cy="680" rx="72" ry="58" fill="#bfe8c6" stroke="#fff" stroke-width="3"/>'+lab(1000,680,'효민축구장',16,'#3d6b4a'))
     g.append('<ellipse cx="350" cy="1350" rx="80" ry="58" fill="#bfe8c6" stroke="#fff" stroke-width="3"/>'+lab(350,1350,'효민야구장',16,'#3d6b4a'))
     g.append('<ellipse cx="352" cy="952" rx="44" ry="18" fill="#bfe3f7"/>'+lab(352,953,'혜안지',14,'#3d5b6b'))
-    g.append('<rect x="560" y="1020" width="50" height="58" rx="12" fill="#bfe3f7" transform="rotate(25 585 1049)"/>'+lab(648,1040,'정심정',14,'#3d5b6b'))
+    g.append('<rect x="560" y="1020" width="50" height="58" rx="12" fill="#bfe3f7" transform="rotate(25 585 1049)"/>'+lab(522,1058,'정심정',14,'#3d5b6b'))
     for d in roads: g.append(f'<path d="{d}" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>')
     g.append('<circle cx="485" cy="490" r="26" fill="#fff"/><circle cx="485" cy="490" r="12" fill="#bfe8c6"/><circle cx="408" cy="1215" r="16" fill="#fff"/>')
-    # 건물 모양: 이름표 뒤에 지붕·창문이 있는 건물 블록 (실제 위치에 고정, 지도와 함께 돌아감)
+    # 건물 모양: 네이버 지도의 건물 모양(긴 막대, ㄱ자, ㄷ자, 가운데 마당 등)을 본떠 임의로 그림. 실제 위치에 고정되어 지도와 함께 돌아감
     import math
-    sx,sy=(6*math.cos(math.radians(-rot))-6*math.sin(math.radians(-rot)),6*math.sin(math.radians(-rot))+6*math.cos(math.radians(-rot)))
-    g.append('<path d="M712 868 L668 955" stroke="#ead7b5" stroke-width="44" stroke-linecap="round"/><path d="M712 868 L668 955" stroke="#fbf1de" stroke-width="38" stroke-linecap="round"/>')  # 제1·2인문관 연결
+    ca,sa=math.cos(math.radians(-rot)),math.sin(math.radians(-rot)); sx,sy=5*ca-5*sa,5*sa+5*ca
     for n,nm,x,y in B:
-        w=wd(n,nm)+FPW; h=FPH; x0,y0=x-w/2,y-h/2
-        win=''.join(f'<rect x="{xx:.0f}" y="{yy}" width="10" height="8" rx="2" fill="#cfe6f5"/>' for xx in [x0+12+k*20 for k in range(int((w-20)//20))] for yy in (y0+7,y0+h-15))
-        g.append(f'<g class="fp"><rect x="{x0+sx:.0f}" y="{y0+sy:.0f}" width="{w:.0f}" height="{h}" rx="12" fill="#b6d9c0"/><rect x="{x0:.0f}" y="{y0}" width="{w:.0f}" height="{h}" rx="12" fill="#fbf1de" stroke="#ead7b5" stroke-width="2.5"/>{win}</g>')
+        if nm in GARDEN:
+            g.append(f'<rect x="{x-60}" y="{y-40}" width="120" height="80" rx="26" fill="#c6ebcf" stroke="#fff" stroke-width="3"/><path d="M{x-60} {y} L{x+60} {y} M{x} {y-40} L{x} {y+40}" stroke="#fff" stroke-width="5"/><circle cx="{x}" cy="{y}" r="12" fill="#a9dfb6" stroke="#fff" stroke-width="3"/>')
+            continue
+        d=shape_d(nm,x,y)
+        g.append(f'<g class="fp"><path d="{d}" transform="translate({sx:.1f} {sy:.1f})" fill="#bfe0c8" fill-rule="evenodd"/><path d="{d}" fill="#fff6e6" stroke="#e8cfa3" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"/></g>')
     for n,nm,x,y in B:
-        w=wd(n,nm); t=f' transform="rotate({rot} {x} {y})"' if rot else ''
-        g.append(f'<g class="bld"{t}><rect x="{x-w/2:.0f}" y="{y-22}" width="{w:.0f}" height="44" rx="16" fill="#c9f0d4" stroke="#fff" stroke-width="3"/>'
-                 f'<text x="{x}" y="{y+8}" text-anchor="middle" font-size="{FS}" font-weight="800" fill="#1d2b28">'+(f'<tspan font-weight="900" fill="#0e7f6c">{n}</tspan> ' if n else '')+f'{nm}</text></g>')
-    # 버스 정류장 (네이버 지도 위치). 자연대 입구·본관은 셔틀버스 안내 이름, 수덕전 앞·상영관 앞은 위치 설명(공식 정류장 이름 아님)
-    STOPN={(510,470):'자연대 입구',(453,858):'수덕전 앞',(432,926):'상영관 앞',(417,1093):'본관'}
-    for x,y in [(510,470),(453,858),(432,926),(417,1093)]:
-        t=f' rotate({rot})' if rot else ''
-        nm=STOPN.get((x,y),'')
-        ly={'본관':18,'상영관 앞':18,'수덕전 앞':-62}.get(nm,-42)  # 본관 정류장 이름은 아래에 (동의스포츠센터 이름 가림 방지)
-        lx=50 if nm=='상영관 앞' else 0
-        lab_=(f'<rect x="{lx-(len(nm)*14+14)/2}" y="{ly}" width="{len(nm)*14+14}" height="24" rx="12" fill="#2f6fe4"/><text x="{lx}" y="{ly+17}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">{nm}</text>' if nm else '')
-        g.append(f'<g class="stop" transform="translate({x} {y}){t}"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#fff" stroke="#2f6fe4" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15">🚌</text>{lab_}</g>')
+        t=f' transform="rotate({rot} {x} {y})"' if rot else ''
+        col='#2f6b45' if nm in GARDEN else '#1d2b28'
+        g.append(f'<g class="bld"{t}><text x="{x}" y="{y+7}" text-anchor="middle" font-size="{FS}" font-weight="800" fill="{col}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">'+(f'<tspan font-weight="900" fill="#0e7f6c">{n}</tspan> ' if n else '')+f'{nm}</text></g>')
+    # 버스 정류장 (네이버 지도 위치 + 팀 확인). 이름은 팀이 알려 준 정류장 이름. 쌍으로 있는 곳은 이름표 하나
+    if stops:
+        for x,y in STOPS:
+            t=f' rotate({rot})' if rot else ''
+            g.append(f'<g class="stop" transform="translate({x} {y}){t}"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="#fff" stroke="#2f6fe4" stroke-width="3"/><text y="6" text-anchor="middle" font-size="15">🚌</text></g>')
+        for x,y,nm in STOPL:
+            t=f' transform="rotate({rot} {x} {y})"' if rot else ''
+            w=len(nm)*13+16
+            g.append(f'<g class="stopn"{t}><rect x="{x-w/2:.0f}" y="{y-12}" width="{w}" height="24" rx="12" fill="#2f6fe4"/><text x="{x}" y="{y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{nm}</text></g>')
     g.append(lab(430,34,'정문 방향 ↑' if not rot else '정문 방향',15,'#5b6b67'))
     g.append('</g>')
     return ''.join(g)
@@ -57,7 +84,7 @@ ov=[(a[4],b[4]) for i,a in enumerate(bx) for b in bx[i+1:] if a[0]<b[2] and b[0]
 print('overlaps',ov)
 H=184  # heading on 2.0 (travel direction, degrees clockwise from north)
 a=s.index('<defs>');b=s.index('</defs>',a)
-s=s[:a]+'<defs>'+campus('campus')+campus('campusR',H)+s[b:]
+s=s[:a]+'<defs>'+campus('campus')+campus('campusR',H)+campus('campusN',180,False)+s[b:]
 # ---- overlays ----
 DEST=lambda rot=0: (f'<g class="dst9"{f" transform=\"rotate({rot} 660 975)\"" if rot else ""}><rect x="574" y="947" width="172" height="56" rx="20" fill="#ff9f6e" stroke="#fff" stroke-width="5"/><text x="660" y="984" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b28">9 제1인문관</text>'
                      '<rect x="612" y="902" width="96" height="38" rx="19" fill="#1d2b28"/><text x="660" y="928" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">목적지</text></g>')
@@ -85,9 +112,18 @@ for n,nm,x,y in B:
     es=AMB.get(nm,[])
     for k,e in enumerate(es):
         pins+=f'<g transform="translate({x-(len(es)-1)*17+k*34} {y-FPH/2-8})"><circle r="16" fill="#fff" stroke="#ff9f6e" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">{e}</text></g>'
-svg21=('<svg viewBox="200 330 640 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="동의대 가야캠퍼스 지도와 내 위치">'
-       f'<use href="#campus"/><g class="ampins">{pins}</g>'
-       f'<g data-v-svg="me">{ME(498,478,180)}<rect x="522" y="470" width="88" height="32" rx="16" fill="#fff"/><text x="566" y="492" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b28">내 위치</text></g></svg>')
+C21='rotate(180 520 610)'
+def up(x,y,inner): return f'<g transform="translate({x} {y}) rotate(180)">{inner}</g>'
+pin=lambda e:f'<circle r="21" fill="#fff" stroke="#ff9f6e" stroke-width="3.5"/><text y="8" text-anchor="middle" font-size="22">{e}</text>'
+pins21=''.join(up(x,y,pin(e)) for x,y,e in AMX)
+for n,nm,x,y in B:
+    es=AMB.get(nm,[])
+    for k,e in enumerate(es): pins21+=up(x-(len(es)-1)*22+k*44,y+(-34 if nm=='지천관' else 34),pin(e))   # 화면에서 건물 이름 위
+stops21=''.join(up(x,y,'<rect x="-15" y="-15" width="30" height="30" rx="8" fill="#fff" stroke="#2f6fe4" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">🚌</text>') for x,y in STOPS)
+stops21+=''.join(up(x,y,f'<rect x="{-(len(nm)*13+16)/2}" y="-12" width="{len(nm)*13+16}" height="24" rx="12" fill="#2f6fe4"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{nm}</text>') for x,y,nm in STOPL)
+svg21=('<svg viewBox="200 330 640 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="동의대 가야캠퍼스 지도(북쪽이 위)와 내 위치">'
+       f'<g transform="{C21}"><use href="#campusN"/><g class="ampins">{pins21}</g><g class="stops21">{stops21}</g>'
+       f'<g data-v-svg="me">{ME(498,478,180)}'+up(566,486,'<rect x="-44" y="-16" width="88" height="32" rx="16" fill="#fff"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b28">내 위치</text>')+'</g></g></svg>')
 svg11=('<svg viewBox="250 450 560 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="목적지 제1인문관, 바깥길과 엘리베이터 지름길 두 개">'
        '<use href="#campus"/><g data-v-svg="rt">'
        f'<path d="{MAIN}" fill="none" stroke="#0e7f6c" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -103,7 +139,7 @@ svg20=(f'<svg viewBox="{mx-VW/2} {my-VH*0.70:.0f} {VW} {VH}" preserveAspectRatio
        '<g data-v-svg="m2">'+sc_paths(SC_LIB,11,True)+tag(660,700,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/>'+sc_paths(SC_SUD,11,True)+tag(610,830,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
-       '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(560,450,'🚌 자연대 입구에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
+       '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(560,450,'🚌 동의대학교자연대학에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
        +'<g class="gen"></g>'+DEST(H)+'</g>'
        f'<g transform="translate({mx} {my})">{ME_UP}</g></svg>')
 def rep(s,mark,new):
