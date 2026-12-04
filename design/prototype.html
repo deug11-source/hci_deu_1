@@ -147,6 +147,7 @@ body{background:#FFF5EE}
 .infoc{background:#fff;border:2px solid #c8efe2;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
 .infoc b{font-size:16px}.infoc span{font-size:14px;color:var(--sub);line-height:1.5}
 .infoc .src{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:#fff;border:1.5px solid var(--main);color:var(--main-strong);margin-bottom:2px}
+.stars{display:flex;gap:6px}.star{width:48px;height:48px;border:0;background:none;font-size:36px;line-height:1;color:#d9e3df;cursor:pointer;padding:0}.star.on{color:#ffb547}
 .repf{background:var(--card);border:2px dashed #ffd8c2;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .repf .label{font-size:16px;color:var(--text);font-weight:800}
 .fld{display:flex;align-items:center;gap:8px;min-height:48px;border-radius:16px;border:2px solid #ffe2d0;background:#fff;padding:0 14px;font-size:14px;color:var(--text);text-align:left;width:100%;cursor:pointer}
@@ -161,7 +162,8 @@ textarea.fld::placeholder{color:var(--sub)}
 .ropt.best{border-color:var(--accent)}
 .steps{margin:0;padding:10px 12px;list-style:none;background:#fff;border-radius:18px;border:2px dashed #ffd8c2;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
 .steps .h{font-size:12px;font-weight:800;color:var(--sub)}
-.steps li{display:flex;align-items:center;gap:8px;color:var(--sub);min-height:44px;padding:2px 6px;border-radius:12px;cursor:pointer}.steps li:active{background:#fff3ea}.steps li.on{color:var(--text);font-weight:800;background:#fff3ea}.steps li.on i{background:var(--main-strong);color:#fff}.steps li.done i{background:#c8efe2;color:var(--main-strong)}.steps li.fin i{background:#ffe2d0}.steps .h{display:block}.prog i{width:4%;transition:width .3s}.navb.bs{background:#2f6fe4}.navb.ok{background:var(--accent-ink)}.pad{position:relative}.sugg{display:none;position:absolute;left:16px;right:16px;top:60px;z-index:40;background:#fff;border:2px solid #c8efe2;border-radius:20px;box-shadow:0 10px 24px rgba(20,60,50,.18);max-height:340px;overflow:auto;padding:6px 0}.screen.typing .sugg.has{display:block}.sugg .h{font-size:12px;font-weight:800;color:var(--sub);padding:6px 16px 2px}.sugg button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 16px;border:0;background:none;font:inherit;font-size:16px;color:var(--text);text-align:left;cursor:pointer;border-top:1px dashed #e3efe9}.sugg button:first-of-type{border-top:0}.sugg button span{font-size:14px;color:var(--sub);flex:none}.sugg button:active{background:#f0fff0}.bustip{background:#f0fff0 !important}.bustip .r{font-weight:600}
+.steps li{display:flex;align-items:center;gap:8px;color:var(--sub);min-height:44px;padding:2px 6px;border-radius:12px;cursor:pointer}.steps li:active{background:#fff3ea}.steps li.on{color:var(--text);font-weight:800;background:#fff3ea}.steps li.on i{background:var(--main-strong);color:#fff}.steps li.done i{background:#c8efe2;color:var(--main-strong)}.steps li.fin i{background:#ffe2d0}.steps .h{display:block}.prog i{width:4%;transition:width .3s}.navb.bs{background:#2f6fe4}.navb.ok{background:var(--accent-ink)}.pad{position:relative}.sugg{display:none;position:absolute;left:16px;right:16px;top:60px;z-index:40;background:#fff;border:2px solid #c8efe2;border-radius:20px;box-shadow:0 10px 24px rgba(20,60,50,.18);max-height:340px;overflow:auto;padding:6px 0}.screen.typing .sugg.has{display:block}.sugg .h{font-size:12px;font-weight:800;color:var(--sub);padding:6px 16px 2px}.sugg button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 16px;border:0;background:none;font:inherit;font-size:16px;color:var(--text);text-align:left;cursor:pointer;border-top:1px dashed #e3efe9}.sugg button:first-of-type{border-top:0}.sugg button span{font-size:14px;color:var(--sub);flex:none}.sugg button:active{background:#f0fff0}
+.sugg .tip{margin:4px 10px 6px;padding:8px 12px;border-radius:14px;background:var(--main-soft);font-size:14px;line-height:1.5;color:var(--text)}.sugg .tip button{display:inline;width:auto;min-height:0;padding:0;border:0;color:var(--main-strong);font-weight:800;text-decoration:underline;font-size:14px}.bustip{background:#f0fff0 !important}.bustip .r{font-weight:600}
 .steps li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#eef3f1;color:var(--sub);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ea{font-size:14px;font-weight:800;color:var(--main-strong);text-align:center}
 .topbar .meta{background:none;box-shadow:none;padding:0 4px;cursor:default}
@@ -407,18 +409,14 @@ textarea.fld::placeholder{color:var(--sub)}
     <a class="back tap" href="#2.2" onclick="event.preventDefault();goBack()" aria-label="뒤로, 들어오기 전 화면">‹ 정보 안내</a>
   </div>
   <div class="pad" style="padding-bottom:16px">
-    <div class="infoc"><span class="src">건물 층별 안내도</span><b>제1인문관 4층 평면도</b><span>마지막 확인 2026. 11. 27</span></div>
-    <div class="infoc"><span class="src">이용자 제보 → 운영진 검수 완료</span><b>제1·2인문관 연결 통로</b><span>마지막 확인 2026. 11. 10</span></div>
-    <button class="btn ghost tap" onclick="this.closest('.screen').querySelector('textarea').focus();toast('아래에 다른 점을 적어 주세요')">정보가 달라요 · 오류 제보하기</button>
     <div class="repf">
+      <div class="label">안내가 맞았나요?</div>
+      <div class="stars" role="radiogroup" aria-label="별점"><button type="button" class="star tap" role="radio" aria-checked="false" aria-label="1점" onclick="rate(1)">★</button><button type="button" class="star tap" role="radio" aria-checked="false" aria-label="2점" onclick="rate(2)">★</button><button type="button" class="star tap" role="radio" aria-checked="false" aria-label="3점" onclick="rate(3)">★</button><button type="button" class="star tap" role="radio" aria-checked="false" aria-label="4점" onclick="rate(4)">★</button><button type="button" class="star tap" role="radio" aria-checked="false" aria-label="5점" onclick="rate(5)">★</button></div>
       <div class="label">제보하기</div>
-      <button class="fld tap" onclick="toast('지도에서 위치를 골랐어요')">📍 위치: 제1인문관 4층<small>지도에서 선택</small></button>
-      <button class="fld tap" onclick="this.querySelector('small').textContent='사진 1장';toast('사진을 붙였어요')">📷 사진 첨부<small>선택</small></button>
-      <textarea class="fld" aria-label="어떤 점이 다른지 설명" placeholder="설명: 어떤 점이 다른지 적어주세요"></textarea>
-      <div class="errmsg mbubble" data-v="err"><span class="mascot confused" style="width:64px" aria-hidden="true"></span><span class="say">어떤 점이 다른지 한 줄이라도 적어 주세요</span></div>
-      <button class="btn tap" onclick="sendReport(this)">제보 보내기</button>
+      <textarea class="fld" aria-label="틀린 곳이나 하고 싶은 말" placeholder="틀린 곳이나 하고 싶은 말을 적어 주세요"></textarea>
+      <div class="errmsg mbubble" data-v="err"><span class="mascot confused" style="width:64px" aria-hidden="true"></span><span class="say">별점을 고르거나 한 줄이라도 적어 주세요</span></div>
+      <button class="btn tap" onclick="sendReport(this)">보내기</button>
     </div>
-    <div class="mbubble"><span class="mascot camera" style="width:74px" aria-hidden="true"></span><span class="say">알려 주면 다른 친구들이 덜 헤매요! 제보는 운영진이 확인한 뒤 반영해요.</span></div>
   </div>
 </section>
 <!-- 화면 끝 -->
@@ -446,7 +444,9 @@ function goBack(){location.hash=PREV}
 /* 2.2 뒤로: 들어온 화면(1.1 또는 2.0)으로 */
 let B22="#2.0";addEventListener("hashchange",e=>{const f=new URL(e.oldURL).hash;if(location.hash==="#2.2"&&(f==="#1.1"||f==="#2.0"))B22=f});
 /* 1.1 길 고르기 → 2.0 을 고른 길로 시작 */
-function sendReport(b){const sc=b.closest(".screen"),t=sc.querySelector("textarea");if(!t.value.trim()){setState(b,"empty");t.focus();return}setState(b,"normal");t.value="";toast("제보를 보냈어요. 운영진이 확인한 뒤 반영해요");setTimeout(goBack,1300)}
+/* 3.0: 별점과 글 제보만 */
+let RATE=0;function rate(k){RATE=k;document.querySelectorAll("#\\33 \\.0 .star").forEach((b,i)=>{b.classList.toggle("on",i<k);b.setAttribute("aria-checked",i===k-1)})}
+function sendReport(b){const sc=b.closest(".screen"),t=sc.querySelector("textarea");if(!t.value.trim()&&!RATE){setState(b,"empty");t.focus();return}setState(b,"normal");t.value="";rate(0);toast("보내 줘서 고마워요. 운영진이 확인한 뒤 반영해요");setTimeout(goBack,1300)}
 function pick(b){const on=!b.classList.contains("on"),sc=b.closest(".screen");b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b&&on));sc.classList.toggle("amen",on&&!!b.dataset.amen);sc.classList.toggle("bus",on&&!!b.dataset.bus)}
 /* ===== 지도 데이터 (design/mapgen.py, design/floorgen.py 가 채움) ===== */
 const MAPDATA={"roads":["M490 -40 L490 240 L492 450","M492 450 L470 600 L458 760 L455 860 L440 990 L418 1120 L408 1215","M430 420 L360 420 L262 560 L252 700 L255 820 L270 960 L290 1110 L180 1100","M180 1100 L540 1140 L545 1250 L500 1300 L360 1265 L180 1265","M330 1205 L520 1235","M440 990 L490 1035 L572 985 L620 900 L658 816 L680 724","M545 1250 L597 1129 L711 1037 L784 942 L826 801 L884 668 L905 632 L931 564 L890 320","M492 450 L670 455 L720 370 L770 250 L800 90","M490 240 L510 330 L640 345 L655 250","M270 960 L455 880"],"bld":[["23","정보공학관",803,79],["21","건윤관",681,199],["20","산학협력관",644,383],["22","공학관",786,414],["17","음악관",412,362],["19","지천관",587,415],["18","창의관",622,518],["16","생활과학관",382,538],["15","의료보건관",356,648],["12","중앙도서관",558,718],["11","효민체육관",770,672],["13","성파글로벌관",363,769],["14","제2효민생활관",140,705],["25","학생군사교육단",963,800],["8","수덕전",522,857],["10","제2인문관",725,850],["9","제1인문관",660,975],["26","행복기숙사",354,842],["5","국제관",179,961],["7","상영관",516,972],["6","동의스포츠센터",535,1073],["","효민원",300,1055],["3","상경관",185,1170],["1","대학본관",330,1168],["2","법정관",479,1188],["24","제1효민생활관",1054,520]],"H":180};/*MAPDATA*/
@@ -564,9 +564,14 @@ function search(q){let t=q.replace(/\s+/g,"").toLowerCase().replace(/호$/,"");c
     out=ROOMS.filter(r=>hb.includes(r[0])&&(r[1]===num||r[1].startsWith(num))).map(roomRes);if(!out.length)out=bl.map(b=>bldRes(b,"층별 지도는 없어요 · 건물까지 길 안내"))}
   else out=bl.sort((a,b)=>(a.name===tx?0:1)-(b.name===tx?0:1)).map(b=>bldRes(b));
   out.sort((a,b)=>(a.room===num?0:1)-(b.room===num?0:1));out=out.slice(0,8);out.forEach(o=>o.bas=bas);return out}
+/* 건물만 검색했을 때 층·호수도 입력해 보라고 한 번 권함 */
+function roomHint(q){if(/\d{2,}|층|호/.test(q)||!LAST.length||LAST.some(r=>r.kind!=="bld"))return"";const b=LAST[0];if(b.sub!=="건물 · 길 안내")return"";
+  return HUMB.includes(b.bname)?`<div class="tip">💡 <b>층·호수</b>도 함께 입력하면 강의실까지 안내해요 <button type="button" onmousedown="event.preventDefault()" onclick="const i=document.querySelector('#\\\\32 \\\\.1 input[name=q]');i.value='${b.bname} ';sugg(i.value);i.focus()">예: ${b.bname} 401호</button></div>`
+   :`<div class="tip">💡 층·호수 안내는 지금 <b>제1·2인문관</b>만 돼요. ${b.bname}은 건물 입구까지 안내해요</div>`}
+const HUMB=["제1인문관","제2인문관"];
 function sugg(v){const box=$("sugg"),q=v.trim();let h="";
   if(!q)h='<div class="h">최근 검색</div>'+RECENT.map((r,i)=>`<button type="button" role="option" onmousedown="event.preventDefault()" onclick="choose(RECENT[${i}])"><b>${r.label}</b><span>${r.sub}</span></button>`).join("");
-  else{LAST=search(q);if(LAST.length)h='<div class="h">검색 결과</div>'+LAST.map((r,i)=>`<button type="button" role="option" onmousedown="event.preventDefault()" onclick="choose(LAST[${i}])"><b>${r.label}</b><span>${r.sub}</span></button>`).join("")}
+  else{LAST=search(q);if(LAST.length)h='<div class="h">검색 결과</div>'+LAST.map((r,i)=>`<button type="button" role="option" onmousedown="event.preventDefault()" onclick="choose(LAST[${i}])"><b>${r.label}</b><span>${r.sub}</span></button>`).join("")+roomHint(q)}
   box.innerHTML=h;box.classList.toggle("has",!!h)}
 function s21search(f){const q=f.q.value.trim(),sc=$("2.1");if(!q){toast("건물 이름이나 강의실 호수를 입력해 주세요");f.q.focus();return}
   const r=search(q);if(r.length)return choose(r[0]);$("nores").textContent=`‘${q}’를 찾지 못했어요. 건물 이름이나 호수를 다시 확인해 주세요.`;sc.dataset.state="noresult";paint(sc);f.q.blur()}
