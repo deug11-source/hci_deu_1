@@ -1,4 +1,4 @@
-# 실제 서비스형 모바일 웹 만들기: design/prototype.html 을 바탕으로 app/index.html 을 만든다.
+# 실제 서비스형 모바일 웹 만들기: design/prototype.html 을 바탕으로 app/index.html 과 design/mockup.html(제출용 목업)을 만든다.
 # 프로토타입(수업·UT용)은 그대로 두고, 여기서만 휴대폰 틀·가짜 상태 표시줄·화면 목록 같은 시연용 장치를 걷어낸다.
 # 프로토타입을 고친 뒤에는 `python3 app/build.py` 를 다시 돌리면 된다.
 import re, pathlib, base64
@@ -35,6 +35,18 @@ h = re.sub(r'placeholder="건물·강의실 검색 \(예:[^"]*"', 'placeholder="
 # 시연 문구 정리
 h = h.replace('네이버지도 참고 · 경로는 예시', '지도: 네이버지도 참고')
 h = h.replace(' (경로는 예시)', '')
+
+# 2-1. 발표·제출용 목업(design/mockup.html): 휴대폰 틀과 상태 표시줄은 두고 작업용 표시만 뺀다
+m = src
+for a, b in [('<title>여기맞캠? 프로토타입</title>', '<title>여기맞캠?</title>'),
+             ('<button id="idx">화면 목록</button><div id="list"></div>', '<div id="list" hidden></div><button id="idx" hidden></button>'),
+             ('if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");', ''),
+             ('네이버지도 참고 · 경로는 예시', '지도: 네이버지도 참고'), (' (경로는 예시)', '')]:
+    if a not in m: raise SystemExit(f'목업: 못 찾음 {a[:40]}')
+    m = m.replace(a, b)
+m = m.replace('</style></head>', '#idx,#list{display:none!important}</style></head>', 1)
+(ROOT / 'design/mockup.html').write_text(m)
+print('ok design/mockup.html', len(m))
 
 # 3. 모바일 화면에 꽉 차게 (마지막에 덧붙여서 앞의 규칙을 덮어씀)
 css = '''
