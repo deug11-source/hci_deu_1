@@ -303,7 +303,7 @@ textarea.fld::placeholder{color:var(--sub)}
   <div class="dim" data-v="route">
     <div class="dialog" role="dialog" aria-label="길 고르기">
       <h3>어느 길로 갈까요?</h3>
-      <p>제1인문관까지 가는 길이 4개 있어요. 지름길은 건물 엘리베이터로 5층에 올라가 5층 출입구로 나가는 길이에요.</p>
+      <p><span id="rp11">제1인문관</span>까지 가는 길이 4개 있어요. 지름길은 호실과 상관없이 건물에 따라 정해져요. 건물 엘리베이터로 5층에 올라가 5층 출입구로 나가는 길이에요.</p>
       <button class="ropt best tap" onclick="goRoute('lib0')"><b>중앙도서관 엘리베이터 지름길</b><span>약 400 m · 6분</span><em>가장 빨라요</em></button>
       <button class="ropt tap" onclick="goRoute('sud0')"><b>수덕전 엘리베이터 지름길</b><span>약 420 m · 7분</span></button>
       <button class="ropt tap" onclick="goRoute('normal')"><b>큰길로 가기</b><span>약 520 m · 8분 · 오르막 있음</span></button>
@@ -492,8 +492,11 @@ const R401={
   {p:[[510,470],[470,600],[458,760],[455,860],[440,990],[418,1095]],ic:"🚌",t:"먼저 오는 버스 타기",d:"110-1 빼고 모두 본관 가요 · 교내 무료"},
   {p:[[418,1095],[428,1085]],ic:"🛑",t:"대학본관 정류장에서 내리기",d:"본관 앞이에요"},
   {p:[[418,1095],[490,1035],[600,990]],ic:"↑",t:"본관에서 제1인문관까지 걷기",d:"정심정을 지나면 제1인문관"}]}};
+/* 인문관 길: 제1인문관 길을 그대로 쓰고, 제2인문관이면 마지막에 제2인문관 입구(엘리베이터 앞)까지 이어 줌 */
+function humRoute(st){const r=JSON.parse(JSON.stringify(R401[st]));if(DST.bname!=="제2인문관")return r;
+  const L=r.steps.at(-1);L.p.push([672,912],[700,872]);L.t=L.t.replace("제1인문관까지","제2인문관까지").replace("제1인문관까지 걷기","제2인문관까지 걷기");L.d=L.d.replace(/제1인문관$/,"제1인문관 옆 제2인문관");r.m+=40;r.min+=1;return r}
 /* --- 목적지 --- */
-const D401={kind:"room",bid:"1",room:"401",floor:4,bname:"제1인문관",n:"9",x:660,y:975,label:"제1인문관 401호",sub:"4층",is401:1,plan:1};
+const D401={kind:"room",bid:"1",room:"401",floor:4,bname:"제1인문관",n:"9",x:660,y:975,label:"제1인문관 401호",sub:"4층",is401:1,hum:1,plan:1};
 let DST=D401,CUR=null,STEP=0,TMR=null,CURT=[0,0];
 const RECENT=[D401,Object.assign({},BLD.find(b=>b.name==="공학관"),{kind:"bld",bname:"공학관",label:"공학관 편의점",sub:"B1·1층"})];
 const $=id=>document.getElementById(id),ORIG={};["b11","h11","f11","d11","r22","w22","r24","k24"].forEach(k=>ORIG[k]=$(k).innerHTML);
@@ -505,8 +508,8 @@ function marker(g,d,rot){const w=wd(d.n,d.bname),m=svgEl("g",rot?{transform:`rot
   const t=svgEl("text",{x:d.x,y:d.y+9,"text-anchor":"middle","font-size":26,"font-weight":900,fill:"#1d2b28"});t.textContent=(d.n?d.n+" ":"")+d.bname;m.append(t);
   m.append(svgEl("rect",{x:d.x-48,y:d.y-73,width:96,height:38,rx:19,fill:"#1d2b28"}));const t2=svgEl("text",{x:d.x,y:d.y-47,"text-anchor":"middle","font-size":19,"font-weight":800,fill:"#fff"});t2.textContent="목적지";m.append(t2);g.append(m)}
 function drawGen(){const s11=$("1.1").querySelector(".map svg"),s20=$("2.0").querySelector(".map svg");
-  [s11,s20].forEach(sv=>{sv.querySelector(".gen").innerHTML="";sv.querySelectorAll(".dst9").forEach(e=>e.style.display=DST.is401?"":"none")});
-  if(DST.is401){s11.setAttribute("viewBox","-810 -1130 560 680");return}
+  [s11,s20].forEach(sv=>{sv.querySelector(".gen").innerHTML="";sv.querySelectorAll(".dst9").forEach(e=>e.style.display=DST.hum&&DST.bname==="제1인문관"?"":"none")});
+  if(DST.hum){s11.setAttribute("viewBox","-810 -1130 560 680");if(DST.bname!=="제1인문관"){marker(s11.querySelector(".gen"),DST,180);marker(s20.querySelector(".gen"),DST,MAPDATA.H)}return}
   const g1=s11.querySelector(".gen"),g2=s20.querySelector(".gen"),d=dstr(DST.pts);
   g1.append(svgEl("path",{d,fill:"none",stroke:"#0e7f6c","stroke-width":7,"stroke-dasharray":"2 14","stroke-linecap":"round","stroke-linejoin":"round"}));marker(g1,DST,180);
   g2.append(svgEl("path",{d,fill:"none",stroke:"#fff","stroke-width":18,"stroke-linecap":"round","stroke-linejoin":"round"}));g2.append(svgEl("path",{d,fill:"none",stroke:"#14a38b","stroke-width":11,"stroke-linecap":"round","stroke-linejoin":"round"}));marker(g2,DST,MAPDATA.H);
@@ -518,9 +521,9 @@ function genRoute(d){const P=d.pts,L=plen(P),legs=[cut(P,0,L/3),cut(P,L/3,2*L/3)
    {p:legs[1],ic:"↑",t:l2&&l2!==l1?`${l2} 앞을 지나요`:"계속 길 따라 가요",d:"길 따라 직진"},
    {p:legs[2],ic:"↗",t:`${d.bname} 쪽으로 가요`,d:"목적지 건물이 보여요"}]}}
 /* --- 경로 안내(2.0): 단계 번호를 누르면 그 구간으로 지도가 움직임 --- */
-function goRoute(st,quiet){const s=$("2.0");clearTimeout(TMR);CUR=st==="gen"?genRoute(DST):R401[st];s.dataset.state=st==="gen"?(DST.plan?"genf":"gen"):st;PREV20=s.dataset.state;paint(s);
+function goRoute(st,quiet){const s=$("2.0");clearTimeout(TMR);CUR=st==="gen"?genRoute(DST):humRoute(st);s.dataset.state=st==="gen"?(DST.plan?"genf":"gen"):st;PREV20=s.dataset.state;paint(s);
   $("sv").innerHTML=`<span class="h">${CUR.h}</span>`+CUR.steps.map((x,i)=>`<li onclick="goStep(${i})"><i>${i+1}</i><span>${x.t}</span></li>`).join("")+`<li class="fin" onclick="goStep(${CUR.steps.length})"><i>🏁</i><span>${DST.bname} 입구 도착</span></li>`;
-  drawGen();const d=$("1.1");d.dataset.state=DST.is401?"normal":"gen";paint(d);if(!quiet)location.hash="#2.0";goStep(0,1)}
+  drawGen();const d=$("1.1");d.dataset.state=DST.hum?"normal":"gen";paint(d);if(!quiet)location.hash="#2.0";goStep(0,1)}
 function goStep(i,now){const s=$("2.0"),N=CUR.steps.length,nv=$("nv"),rv=$("rv");clearTimeout(TMR);
   s.querySelectorAll("#sv li").forEach((li,k)=>{li.classList.toggle("on",k===i);li.classList.toggle("done",k<i)});
   const seg=s.querySelector(".segg")||s.querySelector(".rotg").appendChild(svgEl("g",{class:"segg"}));seg.innerHTML="";
@@ -540,7 +543,7 @@ function panTo(p,now,dir){const g=$("2.0").querySelector(".rotg"),r=(g.dataset.r
   const step=t=>{const k=now?1:Math.min(1,(t-t0)/500),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=FA+(A-FA)*e,P=[FP[0]+(p[0]-FP[0])*e,FP[1]+(p[1]-FP[1])*e],ar=a*Math.PI/180,dx=P[0]-cx,dy=P[1]-cy;
     const rx=cx+Math.cos(ar)*dx-Math.sin(ar)*dy,ry=cy+Math.sin(ar)*dx+Math.cos(ar)*dy;g.setAttribute("transform",`translate(${(cx-rx).toFixed(1)} ${(cy-ry).toFixed(1)}) rotate(${a.toFixed(1)} ${cx} ${cy})`);
     L.forEach(el=>el.setAttribute("transform",`rotate(${(-a).toFixed(1)} ${el.dataset.lr})`));if(k<1)requestAnimationFrame(step);else{ANG=A;g._p=p}};now?step(0):requestAnimationFrame(step)}
-function startNav(b){if(DST.is401)setState(b,"route");else goRoute("gen")}
+function startNav(b){if(DST.hum)setState(b,"route");else goRoute("gen")}
 /* --- 검색: 모든 건물 + 제1·2인문관 강의실 + 편의시설 --- */
 let LAST=[];
 function roomRes(r){const h=HUM[r[0]];return{kind:"room",bid:r[0],room:r[1],floor:r[2],bname:h.name,n:h.n,x:h.x,y:h.y,label:`${h.name} ${r[1]}호`,sub:`${r[2]}층`,plan:1}}
@@ -563,11 +566,12 @@ function sugg(v){const box=$("sugg"),q=v.trim();let h="";
 function s21search(f){const q=f.q.value.trim(),sc=$("2.1");if(!q){toast("건물 이름이나 강의실 호수를 입력해 주세요");f.q.focus();return}
   const r=search(q);if(r.length)return choose(r[0]);$("nores").textContent=`‘${q}’를 찾지 못했어요. 건물 이름이나 호수를 다시 확인해 주세요.`;sc.dataset.state="noresult";paint(sc);f.q.blur()}
 function choose(d){const inp=document.querySelector('#\\32 \\.1 input[name=q]');inp.value="";inp.blur();const sc=$("2.1");sc.dataset.state="normal";paint(sc);
-  d=Object.assign({},d);d.is401=d.kind==="room"&&d.bid==="1"&&d.room==="401";if(d.is401)d=Object.assign({},D401,{bas:d.bas});
+  /* 인문관(제1·2)으로 가면 호실과 상관없이 지름길을 고를 수 있음: 지름길은 건물에 따라 정해짐 */
+  d=Object.assign({},d);d.hum=d.kind==="room"||d.bname==="제1인문관"||d.bname==="제2인문관";d.is401=d.kind==="room"&&d.bid==="1"&&d.room==="401";if(d.is401)d=Object.assign({},D401,{bas:d.bas,hum:1});
   if(!d.is401){d.pts=pathTo([d.x,d.y]);d.m=Math.max(50,Math.round(plen(d.pts)*UNIT/10)*10);d.min=Math.max(1,Math.round(d.m/SPEED))}
   const k=RECENT.findIndex(r=>r.label===d.label);if(k>=0)RECENT.splice(k,1);RECENT.unshift(d);RECENT.length=Math.min(RECENT.length,5);
-  DST=d;applyDest();const s=$("1.1");s.dataset.state=d.is401?(d.bas?"confirm":"normal"):"gen";paint(s);drawGen();location.hash="#1.1"}
-function applyDest(){const d=DST;if(d.is401){for(const k in ORIG)$(k).innerHTML=ORIG[k]}else{
+  DST=d;applyDest();const s=$("1.1");s.dataset.state=d.hum?(d.bas?"confirm":"normal"):"gen";paint(s);drawGen();location.hash="#1.1"}
+function applyDest(){const d=DST;$("rp11").textContent=d.bname||"제1인문관";if(d.is401){for(const k in ORIG)$(k).innerHTML=ORIG[k]}else{
   $("b11").textContent="‹ "+(d.room?d.room+"호":d.bname);$("h11").textContent=d.room?`${d.bname} · ${d.room}호`:`${d.bname}${d.n?` (${d.n}번)`:""}`;
   $("f11").innerHTML=d.room?`<b>${d.floor}층</b> · 지도에서 피치색으로 표시한 건물 (${d.n}번)`:`<b>건물</b> · 지도에서 피치색으로 표시했어요`;
   $("d11").innerHTML=`<b>약 ${d.m} m</b><span>도보 ${d.min}분</span>`;
