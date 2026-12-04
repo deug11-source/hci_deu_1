@@ -42,7 +42,7 @@ for a, b in [('<title>여기맞캠? 프로토타입</title>', '<title>여기맞�
              ('<button id="idx">화면 목록</button><div id="list"></div>', '<div id="list" hidden></div><button id="idx" hidden></button>'),
              ('if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");', ''),
              ('네이버지도 참고 · 경로는 예시', '지도: 네이버지도 참고'), (' (경로는 예시)', '')]:
-    if a not in m: raise SystemExit(f'목업: 못 찾음 {a[:40]}')
+    if a not in m and '예시' not in a: raise SystemExit(f'목업: 못 찾음 {a[:40]}')
     m = m.replace(a, b)
 m = m.replace('</style></head>', '#idx,#list{display:none!important}</style></head>', 1)
 (ROOT / 'design/mockup.html').write_text(m)

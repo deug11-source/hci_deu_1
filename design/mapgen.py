@@ -62,6 +62,7 @@ def campus(gid,rot=0,stops=True):
             continue
         d=shape_d(nm,x,y)
         g.append(f'<g class="fp"><path d="{d}" transform="translate({sx:.1f} {sy:.1f})" fill="#bfe0c8" fill-rule="evenodd"/><path d="{d}" fill="#fff6e6" stroke="#e8cfa3" stroke-width="2.5" stroke-linejoin="round" fill-rule="evenodd"/></g>')
+    g.append(f'</g><g id="{gid}L">')   # 건물 이름은 따로: 길 선 위에 얹어서 이름이 가리지 않게
     for n,nm,x,y in B:
         t=f' transform="rotate({rot} {x} {y})"' if rot else ''
         col='#2f6b45' if nm in GARDEN else '#1d2b28'
@@ -118,17 +119,17 @@ pin=lambda e:f'<circle r="21" fill="#fff" stroke="#ff9f6e" stroke-width="3.5"/><
 pins21=''.join(up(x,y,pin(e)) for x,y,e in AMX)
 for n,nm,x,y in B:
     es=AMB.get(nm,[])
-    for k,e in enumerate(es): pins21+=up(x-(len(es)-1)*22+k*44,y+(-34 if nm=='지천관' else 34),pin(e))   # 화면에서 건물 이름 위
+    for k,e in enumerate(es): pins21+=(up(x-72-k*44,y,pin(e)) if nm=='지천관' else up(x-(len(es)-1)*22+k*44,y+34,pin(e)))   # 화면에서 건물 이름 위 (지천관은 이름 오른쪽: 아래 산학협력관·위 내 위치와 겹치지 않게)
 stops21=''.join(up(x,y,'<rect x="-15" y="-15" width="30" height="30" rx="8" fill="#fff" stroke="#2f6fe4" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17">🚌</text>') for x,y in STOPS)
 stops21+=''.join(up(x,y,f'<rect x="{-(len(nm)*13+16)/2}" y="-12" width="{len(nm)*13+16}" height="24" rx="12" fill="#2f6fe4"/><text y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{nm}</text>') for x,y,nm in STOPL)
 svg21=('<svg viewBox="200 330 640 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="동의대 가야캠퍼스 지도(북쪽이 위)와 내 위치">'
-       f'<g transform="{C21}"><use href="#campusN"/><g class="ampins">{pins21}</g><g class="stops21">{stops21}</g>'
+       f'<g transform="{C21}"><use href="#campusN"/><use href="#campusNL"/><g class="ampins">{pins21}</g><g class="stops21">{stops21}</g>'
        f'<g data-v-svg="me">{ME(498,478,180)}'+up(566,486,'<rect x="-44" y="-16" width="88" height="32" rx="16" fill="#fff"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2b28">내 위치</text>')+'</g></g></svg>')
 svg11=('<svg viewBox="-810 -1130 560 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="목적지 제1인문관, 바깥길과 엘리베이터 지름길 두 개 (북쪽이 위)">'
        '<g transform="rotate(180)"><use href="#campusR"/><g data-v-svg="rt">'
        f'<path d="{MAIN}" fill="none" stroke="#0e7f6c" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'
-       +sc_paths(SC_LIB,7)+sc_paths(SC_SUD,7)+tag(650,690,'도서관 엘리베이터 5층',180)+tag(600,820,'수덕전 엘리베이터 5층',180)+'</g>'
-       +'<g class="gen"></g>'+DEST(180)+ME(498,478,180)+'</g></svg>')
+       +sc_paths(SC_LIB,7)+sc_paths(SC_SUD,7)+tag(595,645,'도서관 엘리베이터 5층',180)+tag(612,788,'수덕전 엘리베이터 5층',180)+'</g>'
+       +'<g class="gen"></g><use href="#campusRL"/>'+DEST(180)+ME(498,478,180)+'</g></svg>')
 # 2.0 heading-up: me fixed at bottom-centre, map rotated so travel direction points up
 mx,my=470,600; VW,VH=560,470
 rot=f'rotate({-H} {mx} {my})'
@@ -136,11 +137,11 @@ svg20=(f'<svg viewBox="{mx-VW/2} {my-VH*0.70:.0f} {VW} {VH}" preserveAspectRatio
        f'<g class="rotg" transform="{rot}"><use href="#campusR"/>'
        '<path d="M498 478 L470 600" fill="none" stroke="#b9c9c4" stroke-width="12" stroke-linecap="round"/>'
        '<g data-v-svg="m1"><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 600 L458 760 L455 860 L440 990 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>'
-       '<g data-v-svg="m2">'+sc_paths(SC_LIB,11,True)+tag(660,700,'엘리베이터 5층',H)+'</g>'
-       '<g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/>'+sc_paths(SC_SUD,11,True)+tag(610,830,'엘리베이터 5층',H)+'</g>'
+       '<g data-v-svg="m2">'+sc_paths(SC_LIB,11,True)+tag(625,645,'엘리베이터 5층',H)+'</g>'
+       '<g data-v-svg="m3"><path d="M470 600 L458 760" fill="none" stroke="#14a38b" stroke-width="11" stroke-linecap="round"/>'+sc_paths(SC_SUD,11,True)+tag(612,788,'엘리베이터 5층',H)+'</g>'
        '<g data-v-svg="m4"><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M492 450 L470 600 L458 760 L455 860 L440 990 L418 1095" fill="none" stroke="#2f6fe4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
-       '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(560,450,'🚌 동의대학교자연대학에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
-       +'<g class="gen"></g>'+DEST(H)+'</g>'
+       '<path d="M418 1095 L490 1035 L600 990" fill="none" stroke="#14a38b" stroke-width="7" stroke-dasharray="2 14" stroke-linecap="round" stroke-linejoin="round"/>'+tag(720,455,'🚌 동의대학교자연대학에서 타기',H)+tag(330,1100,'🚌 본관에서 내리기',H)+'</g>'
+       +'<g class="gen"></g><use href="#campusRL"/>'+DEST(H)+'</g>'
        f'<g transform="translate({mx} {my})"><g id="me20">{ME_UP}</g></g></svg>')
 def rep(s,mark,new):
     i=s.index(mark);a=s.index('<svg',i);b=s.index('</svg>',a)+6;return s[:a]+new+s[b:]

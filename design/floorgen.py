@@ -74,7 +74,8 @@ def row(items,y0,y1,dest,x0=None,x1=None,bid='1'):
                 dy=y1 if top else y0
                 out.append(f'<line x1="{x+ww-30:.0f}" x2="{x+ww-10:.0f}" y1="{dy}" y2="{dy}" stroke="#fff" stroke-width="4"/>')
             t=name+'호' if re.match(r'^\d[\d-]*$',name) else name
-            out.append(label(x,ww,y0,y1,t))
+            if name in ('입구','출입구'): out.append(label(x,ww*.56,y0,y1,t))   # 길 점선(문 오른쪽 72%)과 겹치지 않게 왼쪽으로
+            else: out.append(label(x,ww,y0,y1,t))
         pos[name]=(x,ww); x+=ww
     return ''.join(out),pos
 def plan(n,dest=None,me=None,route=False):
