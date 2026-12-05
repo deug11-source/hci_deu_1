@@ -537,7 +537,8 @@ function genRoute(d){const P=d.pts,L=plen(P),legs=[cut(P,0,L/3),cut(P,L/3,2*L/3)
    {p:legs[1],ic:"↑",t:l2&&l2!==l1?`${l2} 앞을 지나요`:"계속 길 따라 가요",d:"길 따라 직진"},
    {p:legs[2],ic:"↗",t:`${d.bname} 쪽으로 가요`,d:"목적지 건물이 보여요"}]}}
 /* --- 경로 안내(2.0): 단계 번호를 누르면 그 구간으로 지도가 움직임 --- */
-function goRoute(st,quiet){const s=$("2.0");clearTimeout(TMR);CUR=st==="gen"?genRoute(DST):humRoute(st);s.dataset.state=st==="gen"?(DST.plan?"genf":"gen"):st;PREV20=s.dataset.state;paint(s);
+function walk24(st){const c=CUR||{},m=c.m!=null?c.m:DST.m,mn=c.min!=null?c.min:DST.min;if(m==null||mn==null)return;$("k24").innerHTML=st==="bus"?`<b>${mn}분</b> 동안 버스를 타고 <b>${m} m</b>를 걸었어요`:`<b>${mn}분</b> 동안 <b>${m} m</b>를 걸었어요`}
+function goRoute(st,quiet){const s=$("2.0");clearTimeout(TMR);CUR=st==="gen"?genRoute(DST):humRoute(st);walk24(st);s.dataset.state=st==="gen"?(DST.plan?"genf":"gen"):st;PREV20=s.dataset.state;paint(s);
   $("sv").innerHTML=`<span class="h">${CUR.h}</span>`+CUR.steps.map((x,i)=>`<li onclick="goStep(${i})"><i>${i+1}</i><span>${x.t}</span></li>`).join("")+`<li class="fin" onclick="goStep(${CUR.steps.length})"><i>🏁</i><span>${DST.bname} 입구 도착</span></li>`;
   drawGen();const d=$("1.1");d.dataset.state=DST.hum?"normal":"gen";paint(d);if(!quiet)location.hash="#2.0";goStep(0,1)}
 function goStep(i,now){const s=$("2.0"),N=CUR.steps.length,nv=$("nv"),rv=$("rv");clearTimeout(TMR);
